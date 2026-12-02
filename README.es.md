@@ -31,6 +31,7 @@ Este repositorio guarda mis **skills personalizados** y dos scripts para auditar
 ```text
 ~/dotfiles/
 ├── ai/
+│   ├── claude/statusline/      # Barra de estado de Claude Code y sus pruebas (enlazada desde ~/.claude/statusline-command.sh)
 │   └── skills/                 # Skills personalizados (versionados)
 │       ├── angular-project-structure/
 │       ├── astro-project-structure/
