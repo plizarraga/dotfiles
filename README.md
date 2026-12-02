@@ -31,6 +31,7 @@ This repository holds my **custom skills** and two scripts to audit and synchron
 ```text
 ~/dotfiles/
 ├── ai/
+│   ├── claude/statusline/      # Claude Code status line and its tests (linked from ~/.claude/statusline-command.sh)
 │   └── skills/                 # Custom skills (versioned)
 │       ├── angular-project-structure/
 │       ├── astro-project-structure/
