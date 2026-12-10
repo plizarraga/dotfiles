@@ -40,6 +40,7 @@ This repository holds my **custom skills** and two scripts to audit and synchron
 │       ├── hono-project-structure/
 │       ├── nestjs-project-structure/
 │       ├── new-job-application/
+│       ├── offer-quote/
 │       ├── react-vite-shadcn-project-structure/
 │       ├── readme/
 │       ├── typescript-documentation/
@@ -93,6 +94,7 @@ Symbolic links let every agent use a single copy:
 | [`hono-project-structure`](ai/skills/hono-project-structure/SKILL.md) | File placement for Hono apps on Workers, Node.js, Bun, and Deno. |
 | [`nestjs-project-structure`](ai/skills/nestjs-project-structure/SKILL.md) | Feature-first organization of NestJS modules, controllers, services, and DTOs. |
 | [`new-job-application`](ai/skills/new-job-application/SKILL.md) | Turn a pasted job description into a complete application folder in the career repo: compatibility report, CV, introduction, mock interview, and recruiter message, following that repo's workflow. |
+| [`offer-quote`](ai/skills/offer-quote/SKILL.md) | Write a sales quote for an app or automation, built on Hormozi's *$100M Offers*: a pre-meeting diagnosis or the client offer, with a fixed structure, a rule-based price checked by a tested script, a guarantee, dated bonuses, and a draft mark until approved. |
 | [`react-vite-shadcn-project-structure`](ai/skills/react-vite-shadcn-project-structure/SKILL.md) | Organization of React + Vite + TypeScript apps with shadcn/ui. |
 | [`readme`](ai/skills/readme/SKILL.md) | Create, update, or audit a project README: sections chosen from evidence in the repo, every command and variable verified, and a ten-minute Quick Start test. |
 | [`typescript-documentation`](ai/skills/typescript-documentation/SKILL.md) | Concise, accurate English TSDoc/JSDoc comments for TypeScript functions, classes, types, and public APIs. |

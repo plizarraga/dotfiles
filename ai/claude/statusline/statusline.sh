@@ -90,7 +90,8 @@ limit_segment() {
   marker=$((pace * width / 100))
   [ "$marker" -ge "$width" ] && marker=$((width - 1))
 
-  if [ "$used" -le "$pace" ]; then color=$GREEN; else color=$RED; fi
+  # Bar color by usage: green below 50%, yellow from 50%, red from 75% (25% left)
+  if [ "$used" -ge 75 ]; then color=$RED; elif [ "$used" -ge 50 ]; then color=$YELLOW; else color=$GREEN; fi
 
   for ((i = 0; i < width; i++)); do
     if [ "$i" -eq "$marker" ]; then

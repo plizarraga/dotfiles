@@ -1,0 +1,3 @@
+interface:
+  display_name: "Offer Quote"
+  short_description: "Write rule-priced Hormozi-style quotes for apps and automations"
