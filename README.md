@@ -35,6 +35,7 @@ This repository holds my **custom skills** and two scripts to audit and synchron
 │   └── skills/                 # Custom skills (versioned)
 │       ├── angular-project-structure/
 │       ├── astro-project-structure/
+│       ├── competencia-mensual/
 │       ├── cv-optimizer/
 │       ├── dependabot-setup/
 │       ├── hono-project-structure/
@@ -44,6 +45,7 @@ This repository holds my **custom skills** and two scripts to audit and synchron
 │       ├── offer-quote/
 │       ├── react-vite-shadcn-project-structure/
 │       ├── readme/
+│       ├── todo-es-un-anuncio/
 │       ├── typescript-documentation/
 │       └── unit-testing-expert/
 ├── scripts/
@@ -90,6 +92,7 @@ Symbolic links let every agent use a single copy:
 | --- | --- |
 | [`angular-project-structure`](ai/skills/angular-project-structure/SKILL.md) | Feature-first Angular structure with `ui`, `data-access`, and `utils` boundaries. |
 | [`astro-project-structure`](ai/skills/astro-project-structure/SKILL.md) | File placement for Astro sites (landing pages, blogs, content sites): pages, layouts, component layers, content collections, `lib`, actions, assets, and SEO files. |
+| [`competencia-mensual`](ai/skills/competencia-mensual/SKILL.md) | Monthly competitor analysis for a client with Meta's Ad Library and Apify: winners, new and switched-off ads, new advertisers, and ideas to steal like an artist, in a dated report. |
 | [`cv-optimizer`](ai/skills/cv-optimizer/SKILL.md) | Tailor a CV to a job description for ATS: keyword match and score, gaps, and CV writing rules, using only what the source CV supports. |
 | [`dependabot-setup`](ai/skills/dependabot-setup/SKILL.md) | Install, audit, and fix Dependabot in a repo: `dependabot.yml`, grouping, cooldown, lockfile conflicts, and PR merge order. |
 | [`hono-project-structure`](ai/skills/hono-project-structure/SKILL.md) | File placement for Hono apps on Workers, Node.js, Bun, and Deno. |
@@ -99,6 +102,7 @@ Symbolic links let every agent use a single copy:
 | [`offer-quote`](ai/skills/offer-quote/SKILL.md) | Write a sales quote for an app or automation, built on Hormozi's *$100M Offers*: a pre-meeting diagnosis or the client offer, with a fixed structure, a rule-based price checked by a tested script, a guarantee, dated bonuses, and a draft mark until approved. |
 | [`react-vite-shadcn-project-structure`](ai/skills/react-vite-shadcn-project-structure/SKILL.md) | Organization of React + Vite + TypeScript apps with shadcn/ui. |
 | [`readme`](ai/skills/readme/SKILL.md) | Create, update, or audit a project README: sections chosen from evidence in the repo, every command and variable verified, and a ten-minute Quick Start test. |
+| [`todo-es-un-anuncio`](ai/skills/todo-es-un-anuncio/SKILL.md) | Turn a folder of loose material into Meta ads for the mixed lab: inventory, a purpose per piece, hook-body-CTA ideas, and ffmpeg builds, uploaded paused. |
 | [`typescript-documentation`](ai/skills/typescript-documentation/SKILL.md) | Concise, accurate English TSDoc/JSDoc comments for TypeScript functions, classes, types, and public APIs. |
 | [`unit-testing-expert`](ai/skills/unit-testing-expert/SKILL.md) | Vitest/Jest + Testing Library tests with strict rules: AAA, minimal assertions, user-facing behavior. |
 
