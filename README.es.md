@@ -35,6 +35,7 @@ Este repositorio guarda mis **skills personalizados** y dos scripts para auditar
 │   └── skills/                 # Skills personalizados (versionados)
 │       ├── angular-project-structure/
 │       ├── astro-project-structure/
+│       ├── competencia-mensual/
 │       ├── cv-optimizer/
 │       ├── dependabot-setup/
 │       ├── hono-project-structure/
@@ -44,6 +45,7 @@ Este repositorio guarda mis **skills personalizados** y dos scripts para auditar
 │       ├── offer-quote/
 │       ├── react-vite-shadcn-project-structure/
 │       ├── readme/
+│       ├── todo-es-un-anuncio/
 │       ├── typescript-documentation/
 │       └── unit-testing-expert/
 ├── scripts/
@@ -90,6 +92,7 @@ Los enlaces simbólicos permiten que todos los agentes usen una única copia:
 | --- | --- |
 | [`angular-project-structure`](ai/skills/angular-project-structure/SKILL.md) | Estructura Angular por funcionalidades, con límites `ui`, `data-access` y `utils`. |
 | [`astro-project-structure`](ai/skills/astro-project-structure/SKILL.md) | Ubicación de archivos en sitios Astro (landing pages, blogs, sitios de contenido): páginas, layouts, capas de componentes, content collections, `lib`, actions, assets y archivos de SEO. |
+| [`competencia-mensual`](ai/skills/competencia-mensual/SKILL.md) | Análisis mensual de la competencia de un cliente con la Biblioteca de anuncios de Meta y Apify: ganadores, anuncios nuevos y apagados, anunciantes nuevos e ideas para copiar como artista, en un reporte con fecha. |
 | [`cv-optimizer`](ai/skills/cv-optimizer/SKILL.md) | Adapta un CV a una vacante para ATS: match de keywords y puntaje, brechas y reglas de redacción, usando solo lo que respalda el CV fuente. |
 | [`dependabot-setup`](ai/skills/dependabot-setup/SKILL.md) | Instala, audita y repara Dependabot en un repo: `dependabot.yml`, agrupación, cooldown, conflictos de lockfile y orden de merge de PRs. |
 | [`hono-project-structure`](ai/skills/hono-project-structure/SKILL.md) | Ubicación de archivos en apps Hono para Workers, Node.js, Bun y Deno. |
@@ -99,6 +102,7 @@ Los enlaces simbólicos permiten que todos los agentes usen una única copia:
 | [`offer-quote`](ai/skills/offer-quote/SKILL.md) | Escribe la cotización de una app o automatización con *$100M Offers* de Hormozi: el diagnóstico antes de la reunión o la oferta para el cliente, con estructura fija, precio por regla verificado con un script probado, garantía, bonos con fecha y marca de borrador hasta aprobarla. |
 | [`react-vite-shadcn-project-structure`](ai/skills/react-vite-shadcn-project-structure/SKILL.md) | Organización de apps React + Vite + TypeScript con shadcn/ui. |
 | [`readme`](ai/skills/readme/SKILL.md) | Crea, actualiza o audita el README de un proyecto: secciones elegidas según lo que hay en el repo, cada comando y variable verificados, y la prueba de Quick Start en diez minutos. |
+| [`todo-es-un-anuncio`](ai/skills/todo-es-un-anuncio/SKILL.md) | Convierte una carpeta de material suelto en anuncios de Meta para el laboratorio mixto: inventario, un propósito por pieza, ideas con gancho, cuerpo y CTA, y armado con ffmpeg, subidos en pausa. |
 | [`typescript-documentation`](ai/skills/typescript-documentation/SKILL.md) | Comentarios TSDoc/JSDoc concisos y precisos, en inglés, para funciones, clases, tipos y APIs públicas de TypeScript. |
 | [`unit-testing-expert`](ai/skills/unit-testing-expert/SKILL.md) | Tests con Vitest/Jest + Testing Library bajo reglas estrictas: AAA, aserciones mínimas y comportamiento visible al usuario. |
 
