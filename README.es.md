@@ -31,7 +31,10 @@ Este repositorio guarda mis **skills personalizados** y dos scripts para auditar
 ```text
 ~/dotfiles/
 ├── ai/
+│   ├── claude/agents/          # Subagentes de Claude Code (enlazados desde ~/.claude/agents/)
+│   ├── claude/hooks/           # Hooks de Claude Code (enlazados desde ~/.claude/hooks/)
 │   ├── claude/statusline/      # Barra de estado de Claude Code y sus pruebas (enlazada desde ~/.claude/statusline-command.sh)
+│   ├── opencode/agents/        # Subagentes de OpenCode (enlazados desde ~/.config/opencode/agents/)
 │   └── skills/                 # Skills personalizados (versionados)
 │       ├── angular-project-structure/
 │       ├── astro-project-structure/
@@ -50,6 +53,8 @@ Este repositorio guarda mis **skills personalizados** y dos scripts para auditar
 │       └── unit-testing-expert/
 ├── scripts/
 │   ├── audit-skills.sh         # Detecta duplicados entre agentes y plugins
+│   ├── claude-usage.sh         # Mide el arranque de Claude Code y su uso de 30 días
+│   ├── opencode-modelos.sh     # Cambia los modelos de OpenCode entre OpenAI y OpenCode Go
 │   └── sync-skills.sh          # Deduplica y crea enlaces simbólicos
 └── backups/
     └── skills/                 # Respaldos de deduplicación (ignorados por Git)
@@ -262,6 +267,34 @@ El script:
 
 > [!WARNING]
 > Los enlaces a skills personalizados son absolutos (`$HOME/dotfiles/...`). Si restauras los dotfiles en otra ruta, tendrás que recrearlos.
+
+### Cambiar los modelos de OpenCode
+
+OpenCode usa la suscripción de OpenAI por defecto y OpenCode Go cuando se acaba el cupo de OpenAI. Un comando cambia la sesión principal y los tres agentes:
+
+```bash
+opencode-modelos          # muestra los modelos actuales
+opencode-modelos openai   # lo normal
+opencode-modelos go       # cuando se acaba el cupo de OpenAI
+```
+
+| Rol | `openai` | `go` |
+| --- | --- | --- |
+| Sesión principal | `gpt-6.3-astra#medium` | `kimi-k3.1-pro#high` |
+| `implementador` | `gpt-6.2-sol#medium` | `kimi-k3.1-pro#high` |
+| `revisor-standards` | `gpt-6.2-sol#high` | `kimi-k3.1-pro#high` |
+| `revisor-spec` | `gpt-6.3-astra#high` | `kimi-k3.1-pro#high` |
+
+Edita `ai/opencode/agents/*.md` y `~/.config/opencode/opencode.jsonc`, y después corre `opencode reload`. Abre una sesión nueva al terminar. Si un archivo no tiene la forma esperada, no cambia ninguno. Para darle otro modelo a un rol, edita `model_for` en el script y vuelve a correrlo.
+
+En una máquina nueva, enlaza el comando una vez:
+
+```bash
+ln -s ~/dotfiles/scripts/opencode-modelos.sh ~/.local/bin/opencode-modelos
+```
+
+> [!NOTE]
+> Mientras `go` está activo, `git status` muestra los tres agentes como modificados. Vuelve a `openai` antes de hacer commit.
 
 ### Actualizar skills externos
 
