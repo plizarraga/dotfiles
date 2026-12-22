@@ -35,6 +35,8 @@ This repository holds my **custom skills** and two scripts to audit and synchron
 │   ├── claude/hooks/           # Claude Code hooks (linked from ~/.claude/hooks/)
 │   ├── claude/statusline/      # Claude Code status line and its tests (linked from ~/.claude/statusline-command.sh)
 │   ├── opencode/agents/        # OpenCode subagents (linked from ~/.config/opencode/agents/)
+│   ├── opencode/AGENTS.md      # OpenCode global rules (linked from ~/.config/opencode/AGENTS.md)
+│   ├── opencode/opencode.jsonc # OpenCode config, without keys (linked from ~/.config/opencode/opencode.jsonc)
 │   └── skills/                 # Custom skills (versioned)
 │       ├── angular-project-structure/
 │       ├── astro-project-structure/
@@ -268,6 +270,22 @@ The script:
 > [!WARNING]
 > Links to custom skills are absolute (`$HOME/dotfiles/...`). If you restore the dotfiles at a different path, you will need to recreate them.
 
+### Link the OpenCode configuration
+
+On a new machine, link the config and the rules, and save the Context7 key outside the repo (copy the key first):
+
+```bash
+ln -s ~/dotfiles/ai/opencode/opencode.jsonc ~/.config/opencode/opencode.jsonc
+ln -s ~/dotfiles/ai/opencode/AGENTS.md ~/.config/opencode/AGENTS.md
+mkdir -p -m 700 ~/.config/opencode/secrets
+(umask 077; pbpaste > ~/.config/opencode/secrets/context7-key)   # the copied key
+```
+
+> [!WARNING]
+> This repo is public. Never write a key in `opencode.jsonc`: save it in `~/.config/opencode/secrets/` and reference it as `{file:~/.config/opencode/secrets/<name>}`.
+
+The `pedro:rules` block in `AGENTS.md` is an adapted copy of `~/.claude/CLAUDE.md`: repeat there any change to those rules.
+
 ### Switch the OpenCode models
 
 OpenCode uses the OpenAI subscription by default and OpenCode Go when the OpenAI quota runs out. One command changes the main session and the three agents:
@@ -285,7 +303,7 @@ opencode-modelos go       # when the OpenAI quota runs out
 | `revisor-standards` | `gpt-6.2-sol#high` | `kimi-k3.1-pro#high` |
 | `revisor-spec` | `gpt-6.3-astra#high` | `kimi-k3.1-pro#high` |
 
-It edits `ai/opencode/agents/*.md` and `~/.config/opencode/opencode.jsonc`, then runs `opencode reload`. Open a new session afterwards. If a file does not have the expected shape, nothing changes. To give a role another model, edit `model_for` in the script and run it again.
+It edits `ai/opencode/agents/*.md` and `ai/opencode/opencode.jsonc`, then runs `opencode reload`. Open a new session afterwards. If a file does not have the expected shape, nothing changes. To give a role another model, edit `model_for` in the script and run it again.
 
 On a new machine, link the command once:
 
@@ -294,7 +312,7 @@ ln -s ~/dotfiles/scripts/opencode-modelos.sh ~/.local/bin/opencode-modelos
 ```
 
 > [!NOTE]
-> While `go` is active, `git status` shows the three agent files as modified. Go back to `openai` before committing.
+> While `go` is active, `git status` shows the three agent files and `opencode.jsonc` as modified. Go back to `openai` before committing.
 
 ### Update external skills
 
