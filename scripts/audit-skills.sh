@@ -88,3 +88,10 @@ PY
 else
   echo "Skipped: Claude plugin metadata not found."
 fi
+
+# `npx skills update` overwrites the skills in its lock, so a local edit there is lost.
+echo
+echo "=== Local Edits Audit ==="
+
+python3 "$(dirname "${BASH_SOURCE[0]}")/audit_skill_edits.py" "$HOME/.agents/.skill-lock.json" "$AGENTS" ||
+  echo "ERROR      could not check the skills in the lock"
