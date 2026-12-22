@@ -335,10 +335,10 @@ opencode-modelos go       # cuando se acaba el cupo de OpenAI
 
 | Rol | `openai` | `go` |
 | --- | --- | --- |
-| Sesión principal | `gpt-6.3-astra#medium` | `kimi-k3.1-pro#high` |
-| `implementador` | `gpt-6.2-sol#medium` | `kimi-k3.1-pro#high` |
-| `revisor-standards` | `gpt-6.2-sol#high` | `kimi-k3.1-pro#high` |
-| `revisor-spec` | `gpt-6.3-astra#high` | `kimi-k3.1-pro#high` |
+| Sesión principal | `gpt-6.3-astra#medium` | `deepseek-v4.1-flash#high` |
+| `implementador` | `gpt-6.2-sol#medium` | `deepseek-v4.1-flash#high` |
+| `revisor-standards` | `gpt-6.2-sol#high` | `glm-5.3#high` |
+| `revisor-spec` | `gpt-6.3-astra#high` | `kimi-k3.1-pro#max` |
 
 Edita `ai/opencode/agents/*.md` y `ai/opencode/opencode.jsonc`, y después corre `opencode reload`. Abre una sesión nueva al terminar. Si un archivo no tiene la forma esperada, no cambia ninguno. Para darle otro modelo a un rol, edita `model_for` en el script y vuelve a correrlo.
 

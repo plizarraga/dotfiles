@@ -17,10 +17,10 @@ model_for() { # <proveedor> <rol>
     openai:revisor-standards) echo "openai/gpt-6.2-sol#high" ;;
     openai:revisor-spec)      echo "openai/gpt-6.3-astra#high" ;;
 
-    go:principal)             echo "opencode-go/kimi-k3.1-pro#high" ;;
-    go:implementador)         echo "opencode-go/kimi-k3.1-pro#high" ;;
-    go:revisor-standards)     echo "opencode-go/kimi-k3.1-pro#high" ;;
-    go:revisor-spec)          echo "opencode-go/kimi-k3.1-pro#high" ;;
+    go:principal)             echo "opencode-go/deepseek-v4.1-flash#high" ;;
+    go:implementador)         echo "opencode-go/deepseek-v4.1-flash#high" ;;
+    go:revisor-standards)     echo "opencode-go/glm-5.3#high" ;;
+    go:revisor-spec)          echo "opencode-go/kimi-k3.1-pro#max" ;;
   esac
 }
 

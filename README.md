@@ -335,10 +335,10 @@ opencode-modelos go       # when the OpenAI quota runs out
 
 | Role | `openai` | `go` |
 | --- | --- | --- |
-| Main session | `gpt-6.3-astra#medium` | `kimi-k3.1-pro#high` |
-| `implementador` | `gpt-6.2-sol#medium` | `kimi-k3.1-pro#high` |
-| `revisor-standards` | `gpt-6.2-sol#high` | `kimi-k3.1-pro#high` |
-| `revisor-spec` | `gpt-6.3-astra#high` | `kimi-k3.1-pro#high` |
+| Main session | `gpt-6.3-astra#medium` | `deepseek-v4.1-flash#high` |
+| `implementador` | `gpt-6.2-sol#medium` | `deepseek-v4.1-flash#high` |
+| `revisor-standards` | `gpt-6.2-sol#high` | `glm-5.3#high` |
+| `revisor-spec` | `gpt-6.3-astra#high` | `kimi-k3.1-pro#max` |
 
 It edits `ai/opencode/agents/*.md` and `ai/opencode/opencode.jsonc`, then runs `opencode reload`. Open a new session afterwards. If a file does not have the expected shape, nothing changes. To give a role another model, edit `model_for` in the script and run it again.
 
