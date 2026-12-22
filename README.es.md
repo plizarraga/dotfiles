@@ -32,6 +32,8 @@ Este repositorio guarda mis **skills personalizados**, mi **configuración de Cl
 
 ```text
 ~/dotfiles/
+├── .githooks/pre-commit        # Hook pre-commit de Git: corre scripts/check.sh
+├── .github/workflows/check.yml # GitHub Action: corre scripts/check.sh en los PRs y en main
 ├── ai/
 │   ├── claude/CLAUDE.md        # Reglas globales de Claude Code (enlazado desde ~/.claude/CLAUDE.md)
 │   ├── claude/agents/          # Subagentes de Claude Code (enlazados desde ~/.claude/agents/)
@@ -61,6 +63,8 @@ Este repositorio guarda mis **skills personalizados**, mi **configuración de Cl
 │       └── unit-testing-expert/
 ├── scripts/
 │   ├── audit-skills.sh         # Detecta duplicados entre agentes y plugins
+│   ├── check.sh                # Revisa todo el repo
+│   ├── check_repo.py           # Revisiones de archivos que usa check.sh
 │   ├── claude-usage.sh         # Mide el arranque de Claude Code y su uso de 30 días
 │   ├── claude_usage.py         # Reporte de 30 días que usa claude-usage.sh
 │   ├── opencode-modelos.sh     # Cambia los modelos de OpenCode entre OpenAI y OpenCode Go
@@ -356,6 +360,20 @@ ln -s ~/dotfiles/scripts/opencode-modelos.sh ~/.local/bin/opencode-modelos
 
 > [!NOTE]
 > Mientras `go` está activo, `git status` muestra los tres agentes y `opencode.jsonc` como modificados. Vuelve a `openai` antes de hacer commit.
+
+### Revisar el repo
+
+```bash
+bash ~/dotfiles/scripts/check.sh
+```
+
+Revisa que `opencode.jsonc` se pueda leer, que existan los archivos que importan las reglas, que los scripts tengan sintaxis válida, que pasen las pruebas y que los dos READMEs listen exactamente los skills de `ai/skills/`. Necesita `jq` y `python3`. Una GitHub Action lo corre en cada PR y en `main`.
+
+Para correrlo también antes de cada commit, activa el hook una vez por clon:
+
+```bash
+git -C ~/dotfiles config core.hooksPath .githooks
+```
 
 ### Actualizar skills externos
 

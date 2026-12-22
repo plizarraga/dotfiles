@@ -2,6 +2,12 @@
 # Runs statusline.sh against fixed cases and compares each output, without colors, to the expected line.
 # Fails on any mismatch or on anything written to stderr. Usage: bash statusline-test.sh
 
+# Own Git environment: a hook exports GIT_DIR and GIT_INDEX_FILE, which would send these commits to the
+# real repo, and a clean machine has no identity to commit with
+unset $(git rev-parse --local-env-vars)
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+export GIT_AUTHOR_NAME=test GIT_AUTHOR_EMAIL=test@example.com GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=test@example.com
+
 dir=$(cd "$(dirname "$0")" && pwd)
 script="$dir/statusline.sh"
 now=$(date +%s)
