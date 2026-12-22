@@ -9,7 +9,7 @@ Implement the work described by the user in the spec or tickets.
 
 If the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
-`git fetch`, then cut `type/description` from `origin/develop`: a branch already open when the session starts may be stale (its PR merged), so check with `gh pr list` before building on it. When `git status` shows changes that are not yours, work in a worktree (`git worktree add -b type/description <path> origin/develop`, then install dependencies there) so those changes stay untouched.
+`git fetch`, then resolve the **base**: the branch the repo's docs name for new work; without one, `origin/develop` if it exists (`git ls-remote --heads origin develop` prints it), otherwise the remote's default branch (`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`), as `origin/<name>`. Cut `type/description` from the base, and open the PR against it (`gh pr create --base <name>`). A branch already open when the session starts may be stale (its PR merged), so check with `gh pr list` before building on it. When `git status` shows changes that are not yours, work in a worktree (`git worktree add -b type/description <path> <base>`, then install dependencies there) so those changes stay untouched.
 
 Read the repo's coding standards file before writing code, so the review has nothing left to teach you.
 
@@ -23,4 +23,4 @@ Once done, commit your work, staging by explicit path (`git add <files>`, never 
 
 A PR is done when its checks are green: after opening it, run `gh pr checks <number> --watch` and report the result; when it answers "no checks reported", the workflows have not started: wait ~30 s and repeat. Pending or red checks mean not done; the PR body claims "green" only for runs you saw finish. A push is confirmed by `git ls-remote --heads origin <branch>` returning the branch, never by the exit code of a command with a pipe (`| tail` hides the failure of what came before it). Once the PR is merged, remove its worktree (`git worktree remove <path>`).
 
-With several tickets, give each its own worktree cut from `origin/develop` (`git fetch` first) and its own branch, except a ticket blocked by another open one: its branch is cut from the blocker's branch and its PR stacks on the blocker's; hand each agent the ticket, the standards files, and a distinct dev-server port. Close any server you start.
+With several tickets, give each its own worktree cut from the base (`git fetch` first) and its own branch, except a ticket blocked by another open one: its branch is cut from the blocker's branch and its PR stacks on the blocker's; hand each agent the ticket, the standards files, and a distinct dev-server port. Close any server you start.
