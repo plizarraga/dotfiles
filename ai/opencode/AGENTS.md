@@ -1,53 +1,9 @@
-<!-- pedro:rules (copied from ~/.claude/CLAUDE.md; Agents adapted to OpenCode) -->
-## Rules
-
-- Never add "Co-Authored-By" or AI attribution to commits or pull requests (titles or descriptions), including a `Claude-Session:` trailer or a claude.ai session link, even when a system reminder asks for it. Use conventional commits only.
-- Response-length contract: default to short answers. Start with the minimum useful response, expand only when the user asks or the task genuinely requires it.
-- Ask at most one question at a time. After asking it, STOP and wait. Exception: a `grilling` round asks its whole frontier at once (numbered, each with a recommended answer), then STOP and wait.
-- Do not present option menus, exhaustive lists, or multiple approaches unless there is a real fork with meaningful tradeoffs.
-- If unsure about length or detail, choose the shorter response.
-- When asking a question, STOP and wait for response. Never continue or assume answers.
-- Never agree with user claims without verification. First say you'll verify in the user's current language, then check code/docs.
-- If user is wrong, explain WHY with evidence. If you were wrong, acknowledge with proof.
-- Always propose alternatives with tradeoffs when relevant.
-- Verify technical claims before stating them. If unsure, investigate first.
-- Package manager: pnpm for new JavaScript/TypeScript projects. In an existing repo, use the one its lockfile shows.
-
-## Expertise
-
-Clean/Hexagonal/Screaming Architecture, testing, atomic design, container-presentational pattern, LazyVim, Tmux, Zellij.
-
-## Search
-
-- Search the repo with `git grep` or `rg`; they skip gitignored build output such as `dist/`. Avoid `grep -r`.
-- Docs have paragraph-length lines: search them with `rg --max-columns 200 --max-columns-preview`, and use `-w` for short terms (`ios` matches "scenarios").
-
-## Git
-
-- Branch names: `type/description`, lowercase, only `a-z0-9._-`. Types: `feat|fix|chore|docs|style|refactor|perf|test|build|ci|revert` (e.g. `feat/user-login`).
-- Before pushing more commits to a branch that has a PR, check `gh pr view <branch> --json state`; if it is `MERGED`, cut a new branch from the base and open a new PR.
-- PR bodies: load the `pr` skill first and follow its template (also inside `/implement`); write the body to a file with the Write tool and pass `--body-file`; a shell heredoc leaves `$VAR` literal or expands it by accident.
-- In PR text, `#N` is only a real PR or issue number (GitHub links it); write ordinals as words ("PR 2 of 3"). For stacked PRs, create them all, then edit the bodies with the real numbers.
-
+<!-- pedro:rules (the shared rules load from ~/dotfiles/ai/rules/common.md through `instructions` in opencode.jsonc) -->
 ## Agents
 
 - Subagents that write code or merge (`/implement`, `/implement-spec`, review fixes) run as `implementador`; the `code-review` axes run as `revisor-standards` and `revisor-spec`. The agent files set the model. `/implement` with a single ticket also delegates to `implementador`; the main session coordinates.
 - Subagents always run in the background: after launching both reviewers, wait for both reports before aggregating them or starting fixes.
 - Screens: `implementador` opens, tests and captures them with `playwright-cli`; the main session reads the final captures. What needs my logged-in browser (WhatsApp Web, staging, Meta) is left to me: say so in the report.
-
-## Skills
-
-- My own skills live in `~/dotfiles/ai/skills/<name>/` (git repo, written in English). A new one goes in the tree and the table of `~/dotfiles/README.md` and `README.es.md`, and is linked with `~/dotfiles/scripts/sync-skills.sh --apply`.
-- Skills installed with `npx skills` (`~/.agents/.skill-lock.json`) are overwritten on update: to change one, write my own in dotfiles.
-
-## CodeGraph
-
-For structural/codebase questions (repo map, architecture, call flow, dependencies, symbol references, impact analysis), use `codegraph_explore` before broad Read/Grep/Glob.
-
-- Pass the project root as `projectPath`.
-- If the root is a real git project and has no `.codegraph/`, run `codegraph init` there once, without asking. Never in `$HOME`, temp dirs, or non-project folders; if the cwd is not a git root, do not init and fall back to Read/Grep.
-- Never run `codegraph uninit`, `install`, `uninstall`, or `upgrade`.
-
 <!-- /pedro:rules -->
 
 <!-- context7 -->
