@@ -4,7 +4,7 @@
 
 **English** | [Español](README.es.md)
 
-_A single source of truth for my AI agent skills on macOS._
+_A single source of truth for my AI agent setup on macOS._
 
 ![Platform](https://img.shields.io/badge/platform-macOS-lightgrey?style=flat-square)
 ![Shell](https://img.shields.io/badge/shell-bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
@@ -14,17 +14,19 @@ _A single source of truth for my AI agent skills on macOS._
 
 </div>
 
-This repository holds my **custom skills** and two scripts to audit and synchronize the skills shared by agents such as Claude Code and Codex, without duplicating files.
+This repository holds my **custom skills**, my **Claude Code and OpenCode configuration** (subagents, hooks, status line, and rules), and the scripts that maintain them. Agents read everything through symbolic links, without duplicating files.
 
 ## Features
 
 - **One copy per skill:** agents consume it through symbolic links.
 - **Duplicate audit:** detects identical or diverging directories across agents.
 - **Safe synchronization:** dry run by default, timestamped backups, and existing paths are never overwritten.
+- **Workflow subagents:** one implementer and two reviewers, for both Claude Code and OpenCode.
+- **Model switch:** one command moves OpenCode between OpenAI and OpenCode Go.
 - **Project structure skills:** conventions for Angular, Hono, NestJS, and React + Vite + shadcn/ui.
 
 > [!NOTE]
-> This README only covers skill organization and the included scripts. The repository does not automate system, terminal, or other tool installation.
+> This README covers the skills, the agent configuration, and the included scripts. The repository does not automate system, terminal, or other tool installation.
 
 ## Structure
 
@@ -56,6 +58,7 @@ This repository holds my **custom skills** and two scripts to audit and synchron
 ├── scripts/
 │   ├── audit-skills.sh         # Detects duplicates across agents and plugins
 │   ├── claude-usage.sh         # Measures Claude Code startup context and 30-day usage
+│   ├── claude_usage.py         # 30-day report used by claude-usage.sh
 │   ├── opencode-modelos.sh     # Switches the OpenCode models between OpenAI and OpenCode Go
 │   └── sync-skills.sh          # Deduplicates and creates symlinks
 └── backups/
@@ -270,14 +273,46 @@ The script:
 > [!WARNING]
 > Links to custom skills are absolute (`$HOME/dotfiles/...`). If you restore the dotfiles at a different path, you will need to recreate them.
 
-### Link the OpenCode configuration
+### Link the Claude Code configuration
 
-On a new machine, link the config and the rules, and save the Context7 key outside the repo (copy the key first):
+On a new machine, link the subagents, the hook, and the status line. If a file already exists, `ln` stops without replacing it: move it away first.
 
 ```bash
+mkdir -p ~/.claude/agents ~/.claude/hooks
+ln -s ~/dotfiles/ai/claude/agents/*.md ~/.claude/agents/
+ln -s ~/dotfiles/ai/claude/hooks/engram-session.sh ~/.claude/hooks/
+ln -s ~/dotfiles/ai/claude/statusline/statusline.sh ~/.claude/statusline-command.sh
+```
+
+Then merge this into `~/.claude/settings.json`, which is not versioned here:
+
+```json
+{
+  "statusLine": { "type": "command", "command": "bash ~/.claude/statusline-command.sh" },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [{ "type": "command", "command": "~/.claude/hooks/engram-session.sh start", "timeout": 10 }]
+      }
+    ],
+    "SessionEnd": [
+      { "hooks": [{ "type": "command", "command": "~/.claude/hooks/engram-session.sh end", "timeout": 5 }] }
+    ]
+  }
+}
+```
+
+### Link the OpenCode configuration
+
+On a new machine, link the subagents, the config, and the rules, and save the Context7 key outside the repo (copy the key first):
+
+```bash
+mkdir -p ~/.config/opencode/agents
+mkdir -p -m 700 ~/.config/opencode/secrets
+ln -s ~/dotfiles/ai/opencode/agents/*.md ~/.config/opencode/agents/
 ln -s ~/dotfiles/ai/opencode/opencode.jsonc ~/.config/opencode/opencode.jsonc
 ln -s ~/dotfiles/ai/opencode/AGENTS.md ~/.config/opencode/AGENTS.md
-mkdir -p -m 700 ~/.config/opencode/secrets
 (umask 077; pbpaste > ~/.config/opencode/secrets/context7-key)   # the copied key
 ```
 
@@ -308,6 +343,7 @@ It edits `ai/opencode/agents/*.md` and `ai/opencode/opencode.jsonc`, then runs `
 On a new machine, link the command once:
 
 ```bash
+mkdir -p ~/.local/bin
 ln -s ~/dotfiles/scripts/opencode-modelos.sh ~/.local/bin/opencode-modelos
 ```
 
@@ -387,4 +423,3 @@ To restore a Claude skill:
 - Relative links for custom skills.
 - Reproducible installation of external skills from a manifest.
 - Automatic audit after every update.
-# dotfiles
