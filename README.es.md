@@ -31,6 +31,8 @@ Este repositorio guarda mis **skills personalizados** y dos scripts para auditar
 ```text
 ~/dotfiles/
 ├── ai/
+│   ├── claude/agents/          # Subagentes de Claude Code (enlazados desde ~/.claude/agents/)
+│   ├── claude/hooks/           # Hooks de Claude Code (enlazados desde ~/.claude/hooks/)
 │   ├── claude/statusline/      # Barra de estado de Claude Code y sus pruebas (enlazada desde ~/.claude/statusline-command.sh)
 │   └── skills/                 # Skills personalizados (versionados)
 │       ├── angular-project-structure/
@@ -50,6 +52,7 @@ Este repositorio guarda mis **skills personalizados** y dos scripts para auditar
 │       └── unit-testing-expert/
 ├── scripts/
 │   ├── audit-skills.sh         # Detecta duplicados entre agentes y plugins
+│   ├── claude-usage.sh         # Mide el arranque de Claude Code y su uso de 30 días
 │   └── sync-skills.sh          # Deduplica y crea enlaces simbólicos
 └── backups/
     └── skills/                 # Respaldos de deduplicación (ignorados por Git)
