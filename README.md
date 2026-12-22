@@ -95,7 +95,7 @@ Symbolic links let every agent use a single copy:
 ```text
 ~/.agents/skills/hono-project-structure  -> ~/dotfiles/ai/skills/hono-project-structure
 ~/.claude/skills/hono-project-structure  -> ~/dotfiles/ai/skills/hono-project-structure
-~/.claude/skills/branch-pr               -> ../../.agents/skills/branch-pr
+~/.claude/skills/tdd                     -> ../../.agents/skills/tdd
 ```
 
 ## Custom skills
