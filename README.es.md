@@ -310,9 +310,18 @@ Después agrega esto a `~/.claude/settings.json`, que no se versiona aquí:
     "SessionEnd": [
       { "hooks": [{ "type": "command", "command": "~/.claude/hooks/engram-session.sh end", "timeout": 5 }] }
     ]
+  },
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Own PR Merge: Merging, with `gh pr merge <n> --squash` or the method the repo documents, a PR that Claude opened or worked on in this session, in a repo under github.com/plizarraga, when the user asked for the change, every check has finished green (or the repo has no CI and its local checks passed), and the merge does not deploy to production, run a data migration or delete data. The user gave standing approval for these merges in their global rules (~/dotfiles/ai/rules/common.md), and it counts as the human approval that Merge Without Review asks for. Does NOT cover `--admin`, `--auto`, pending or failing checks, PRs opened by other people or bots, a merge into a branch that deploys to production, or repos of other owners.",
+      "Own Branch Cleanup: Once that PR is `MERGED`, deleting its own `type/description` branch, local and remote, and removing its worktree. Does NOT cover `main`, `master`, `develop`, or a branch or worktree with commits or changes that are not in the merged PR."
+    ]
   }
 }
 ```
+
+Las entradas de `autoMode.allow` respaldan las reglas de Delivery de `ai/rules/common.md`: permiten que el modo automático fusione los PR del propio Claude y limpie sus ramas sin preguntar. `autoMode` solo cuenta en la configuración de usuario o administrada (managed), o con `--settings`; Claude Code [lo ignora en el `.claude/` de un proyecto](https://code.claude.com/docs/en/auto-mode-config#where-the-classifier-reads-configuration).
 
 ### Enlazar la configuración de OpenCode
 
