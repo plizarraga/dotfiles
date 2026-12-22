@@ -33,6 +33,7 @@ This repository holds my **custom skills**, my **Claude Code and OpenCode config
 ```text
 ~/dotfiles/
 ├── ai/
+│   ├── claude/CLAUDE.md        # Claude Code global rules (linked from ~/.claude/CLAUDE.md)
 │   ├── claude/agents/          # Claude Code subagents (linked from ~/.claude/agents/)
 │   ├── claude/hooks/           # Claude Code hooks (linked from ~/.claude/hooks/)
 │   ├── claude/statusline/      # Claude Code status line and its tests (linked from ~/.claude/statusline-command.sh)
@@ -275,10 +276,11 @@ The script:
 
 ### Link the Claude Code configuration
 
-On a new machine, link the subagents, the hook, and the status line. If a file already exists, `ln` stops without replacing it: move it away first.
+On a new machine, link the rules, the subagents, the hook, and the status line. If a file already exists, `ln` stops without replacing it: move it away first.
 
 ```bash
 mkdir -p ~/.claude/agents ~/.claude/hooks
+ln -s ~/dotfiles/ai/claude/CLAUDE.md ~/.claude/CLAUDE.md
 ln -s ~/dotfiles/ai/claude/agents/*.md ~/.claude/agents/
 ln -s ~/dotfiles/ai/claude/hooks/engram-session.sh ~/.claude/hooks/
 ln -s ~/dotfiles/ai/claude/statusline/statusline.sh ~/.claude/statusline-command.sh
@@ -319,7 +321,7 @@ ln -s ~/dotfiles/ai/opencode/AGENTS.md ~/.config/opencode/AGENTS.md
 > [!WARNING]
 > This repo is public. Never write a key in `opencode.jsonc`: save it in `~/.config/opencode/secrets/` and reference it as `{file:~/.config/opencode/secrets/<name>}`.
 
-The `pedro:rules` block in `AGENTS.md` is an adapted copy of `~/.claude/CLAUDE.md`: repeat there any change to those rules.
+The `pedro:rules` block in `AGENTS.md` is an adapted copy of `ai/claude/CLAUDE.md`: repeat there any change to those rules.
 
 ### Switch the OpenCode models
 
