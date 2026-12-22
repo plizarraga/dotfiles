@@ -44,10 +44,12 @@ This repository holds my **custom skills**, my **Claude Code and OpenCode config
 │   └── skills/                 # Custom skills (versioned)
 │       ├── angular-project-structure/
 │       ├── astro-project-structure/
+│       ├── code-review/
 │       ├── competencia-mensual/
 │       ├── cv-optimizer/
 │       ├── dependabot-setup/
 │       ├── hono-project-structure/
+│       ├── implement/
 │       ├── nestjs-project-structure/
 │       ├── new-job-application/
 │       ├── nuevo-cliente/
@@ -104,10 +106,12 @@ Symbolic links let every agent use a single copy:
 | --- | --- |
 | [`angular-project-structure`](ai/skills/angular-project-structure/SKILL.md) | Feature-first Angular structure with `ui`, `data-access`, and `utils` boundaries. |
 | [`astro-project-structure`](ai/skills/astro-project-structure/SKILL.md) | File placement for Astro sites (landing pages, blogs, content sites): pages, layouts, component layers, content collections, `lib`, actions, assets, and SEO files. |
+| [`code-review`](ai/skills/code-review/SKILL.md) | Two-axis review of a diff, Standards and Spec, in parallel subagents. Adapted from [mattpocock/skills](https://github.com/mattpocock/skills). |
 | [`competencia-mensual`](ai/skills/competencia-mensual/SKILL.md) | Monthly competitor analysis for a client with Meta's Ad Library and Apify: winners, new and switched-off ads, new advertisers, and ideas to steal like an artist, in a dated report. |
 | [`cv-optimizer`](ai/skills/cv-optimizer/SKILL.md) | Tailor a CV to a job description for ATS: keyword match and score, gaps, and CV writing rules, using only what the source CV supports. |
 | [`dependabot-setup`](ai/skills/dependabot-setup/SKILL.md) | Install, audit, and fix Dependabot in a repo: `dependabot.yml`, grouping, cooldown, lockfile conflicts, and PR merge order. |
 | [`hono-project-structure`](ai/skills/hono-project-structure/SKILL.md) | File placement for Hono apps on Workers, Node.js, Bun, and Deno. |
+| [`implement`](ai/skills/implement/SKILL.md) | Implement a spec or tickets test-first, up to a PR with green checks. Adapted from [mattpocock/skills](https://github.com/mattpocock/skills). |
 | [`nestjs-project-structure`](ai/skills/nestjs-project-structure/SKILL.md) | Feature-first organization of NestJS modules, controllers, services, and DTOs. |
 | [`new-job-application`](ai/skills/new-job-application/SKILL.md) | Turn a pasted job description into a complete application folder in the career repo: compatibility report, CV, introduction, mock interview, and recruiter message, following that repo's workflow. |
 | [`nuevo-cliente`](ai/skills/nuevo-cliente/SKILL.md) | Start a client repo in the Workspace from the client template: copy it, interview the client relationship one question at a time, mark every unknown as PENDIENTE, and register the claude.ai artifacts folder. |
