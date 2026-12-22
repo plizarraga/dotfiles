@@ -40,6 +40,7 @@ This repository holds my **custom skills**, my **Claude Code and OpenCode config
 │   ├── opencode/agents/        # OpenCode subagents (linked from ~/.config/opencode/agents/)
 │   ├── opencode/AGENTS.md      # OpenCode global rules (linked from ~/.config/opencode/AGENTS.md)
 │   ├── opencode/opencode.jsonc # OpenCode config, without keys (linked from ~/.config/opencode/opencode.jsonc)
+│   ├── rules/common.md         # Rules shared by Claude Code and OpenCode
 │   └── skills/                 # Custom skills (versioned)
 │       ├── angular-project-structure/
 │       ├── astro-project-structure/
@@ -321,7 +322,7 @@ ln -s ~/dotfiles/ai/opencode/AGENTS.md ~/.config/opencode/AGENTS.md
 > [!WARNING]
 > This repo is public. Never write a key in `opencode.jsonc`: save it in `~/.config/opencode/secrets/` and reference it as `{file:~/.config/opencode/secrets/<name>}`.
 
-The `pedro:rules` block in `AGENTS.md` is an adapted copy of `ai/claude/CLAUDE.md`: repeat there any change to those rules.
+The shared rules live only in `ai/rules/common.md`: Claude Code imports it from `ai/claude/CLAUDE.md`, and OpenCode loads it through `instructions` in `opencode.jsonc`. What differs between the two (subagents, Engram) stays in `CLAUDE.md` and in the `pedro:rules` block of `AGENTS.md`.
 
 ### Switch the OpenCode models
 
