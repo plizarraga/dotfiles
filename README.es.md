@@ -381,7 +381,7 @@ Los cambios en `ai/skills/` llegan de inmediato a los agentes a través de los e
 Revisa a dónde apunta el enlace:
 
 ```bash
-realpath ~/.claude/skills/branch-pr
+realpath ~/.claude/skills/tdd
 realpath ~/.agents/skills/hono-project-structure
 ```
 
