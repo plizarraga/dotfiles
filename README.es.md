@@ -62,7 +62,9 @@ Este repositorio guarda mis **skills personalizados**, mi **configuración de Cl
 │       ├── typescript-documentation/
 │       └── unit-testing-expert/
 ├── scripts/
-│   ├── audit-skills.sh         # Detecta duplicados entre agentes y plugins
+│   ├── audit-skills.sh         # Detecta duplicados y ediciones locales en los skills instalados
+│   ├── audit-skills-test.sh    # Pruebas de audit-skills.sh
+│   ├── audit_skill_edits.py    # Revisión de ediciones locales que usa audit-skills.sh
 │   ├── check.sh                # Revisa todo el repo
 │   ├── check_repo.py           # Revisiones de archivos que usa check.sh
 │   ├── claude-usage.sh         # Mide el arranque de Claude Code y su uso de 30 días
@@ -220,7 +222,7 @@ Las ediciones posteriores en `ai/skills/mi-skill/` se reflejan en todos los agen
 
 ## Uso
 
-### Auditar duplicados
+### Auditar skills
 
 ```bash
 bash ~/dotfiles/scripts/audit-skills.sh
@@ -251,6 +253,11 @@ Para resolverlo, borra el enlace de `~/.claude/skills/` y conserva el plugin; Co
 rm ~/.claude/skills/<nombre-skill>
 rm ~/.codex/skills/<nombre-skill>   # si apuntaba a ~/.claude/skills y quedó roto
 ```
+
+La sección `Local Edits Audit` compara cada skill instalado por `npx skills` con el hash de `~/.agents/.skill-lock.json`:
+
+- `EDITED`: cambió después de instalarse, y `npx skills update` borraría ese cambio. Para conservarlo, mueve el skill a `ai/skills/`.
+- `UNKNOWN`: no se pudo decidir; el motivo va entre paréntesis. Compáralo con su repo de origen si importa.
 
 > [!TIP]
 > Un paquete de skills debe tener una sola fuente por agente. Si trae MCP, hooks o comandos, instala el plugin en Claude. Si solo trae skills y varios agentes los usan, instálalos con `npx skills` en `~/.agents/skills/`. Los skills propios van en `ai/skills/`.
@@ -386,6 +393,14 @@ git -C ~/dotfiles config core.hooksPath .githooks
 
 ### Actualizar skills externos
 
+Corre antes la auditoría: `update` sobrescribe los skills que marca como `EDITED`.
+
+```bash
+bash ~/dotfiles/scripts/audit-skills.sh
+```
+
+Después actualiza:
+
 ```bash
 npx skills@latest update
 npx skills@latest list -g
@@ -445,7 +460,7 @@ Para restaurar un skill de Claude:
 ## Convenciones
 
 - **Skills propios:** se editan y versionan solo en `~/dotfiles/ai/skills/`.
-- **Skills externos:** conservan sus rutas y se actualizan con `npx skills@latest update`.
+- **Skills externos:** conservan sus rutas. Corre `audit-skills.sh` antes de `npx skills@latest update`, que sobrescribe las ediciones locales.
 - **Skills exclusivos de Claude:** permanecen en `~/.claude/skills/` hasta que haya razón para compartirlos.
 - **Duplicados:** se comparan antes de consolidar; nunca se reemplaza contenido distinto automáticamente.
 - **Respaldos:** fuera del control de versiones (`backups` está en `.gitignore`).
