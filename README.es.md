@@ -4,7 +4,7 @@
 
 [English](README.md) | **Español**
 
-_Una fuente de verdad para los skills de mis agentes de IA en macOS._
+_Una fuente de verdad para la configuración de mis agentes de IA en macOS._
 
 ![Platform](https://img.shields.io/badge/platform-macOS-lightgrey?style=flat-square)
 ![Shell](https://img.shields.io/badge/shell-bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
@@ -14,17 +14,19 @@ _Una fuente de verdad para los skills de mis agentes de IA en macOS._
 
 </div>
 
-Este repositorio guarda mis **skills personalizados** y dos scripts para auditar y sincronizar los skills que comparten agentes como Claude Code y Codex, sin duplicar archivos.
+Este repositorio guarda mis **skills personalizados**, mi **configuración de Claude Code y OpenCode** (subagentes, hooks, barra de estado y reglas) y los scripts que los mantienen. Los agentes leen todo mediante enlaces simbólicos, sin duplicar archivos.
 
 ## Características
 
 - **Una sola copia por skill:** los agentes la consumen mediante enlaces simbólicos.
 - **Auditoría de duplicados:** detecta directorios idénticos o divergentes entre agentes.
 - **Sincronización segura:** modo simulación por defecto, respaldos fechados y sin sobrescribir rutas existentes.
+- **Subagentes del flujo de trabajo:** un implementador y dos revisores, para Claude Code y OpenCode.
+- **Cambio de modelos:** un comando pasa OpenCode de OpenAI a OpenCode Go y de regreso.
 - **Skills de estructura de proyectos:** convenciones para Angular, Hono, NestJS y React + Vite + shadcn/ui.
 
 > [!NOTE]
-> Este README cubre solo la organización de skills y los scripts incluidos. El repositorio no automatiza la instalación del sistema, la terminal ni otras herramientas.
+> Este README cubre los skills, la configuración de los agentes y los scripts incluidos. El repositorio no automatiza la instalación del sistema, la terminal ni otras herramientas.
 
 ## Estructura
 
@@ -56,6 +58,7 @@ Este repositorio guarda mis **skills personalizados** y dos scripts para auditar
 ├── scripts/
 │   ├── audit-skills.sh         # Detecta duplicados entre agentes y plugins
 │   ├── claude-usage.sh         # Mide el arranque de Claude Code y su uso de 30 días
+│   ├── claude_usage.py         # Reporte de 30 días que usa claude-usage.sh
 │   ├── opencode-modelos.sh     # Cambia los modelos de OpenCode entre OpenAI y OpenCode Go
 │   └── sync-skills.sh          # Deduplica y crea enlaces simbólicos
 └── backups/
@@ -270,14 +273,46 @@ El script:
 > [!WARNING]
 > Los enlaces a skills personalizados son absolutos (`$HOME/dotfiles/...`). Si restauras los dotfiles en otra ruta, tendrás que recrearlos.
 
-### Enlazar la configuración de OpenCode
+### Enlazar la configuración de Claude Code
 
-En una computadora nueva, enlaza la configuración y las reglas, y guarda la clave de Context7 fuera del repo (copia antes la clave):
+En una computadora nueva, enlaza los subagentes, el hook y la barra de estado. Si un archivo ya existe, `ln` se detiene sin reemplazarlo: muévelo antes.
 
 ```bash
+mkdir -p ~/.claude/agents ~/.claude/hooks
+ln -s ~/dotfiles/ai/claude/agents/*.md ~/.claude/agents/
+ln -s ~/dotfiles/ai/claude/hooks/engram-session.sh ~/.claude/hooks/
+ln -s ~/dotfiles/ai/claude/statusline/statusline.sh ~/.claude/statusline-command.sh
+```
+
+Después agrega esto a `~/.claude/settings.json`, que no se versiona aquí:
+
+```json
+{
+  "statusLine": { "type": "command", "command": "bash ~/.claude/statusline-command.sh" },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [{ "type": "command", "command": "~/.claude/hooks/engram-session.sh start", "timeout": 10 }]
+      }
+    ],
+    "SessionEnd": [
+      { "hooks": [{ "type": "command", "command": "~/.claude/hooks/engram-session.sh end", "timeout": 5 }] }
+    ]
+  }
+}
+```
+
+### Enlazar la configuración de OpenCode
+
+En una computadora nueva, enlaza los subagentes, la configuración y las reglas, y guarda la clave de Context7 fuera del repo (copia antes la clave):
+
+```bash
+mkdir -p ~/.config/opencode/agents
+mkdir -p -m 700 ~/.config/opencode/secrets
+ln -s ~/dotfiles/ai/opencode/agents/*.md ~/.config/opencode/agents/
 ln -s ~/dotfiles/ai/opencode/opencode.jsonc ~/.config/opencode/opencode.jsonc
 ln -s ~/dotfiles/ai/opencode/AGENTS.md ~/.config/opencode/AGENTS.md
-mkdir -p -m 700 ~/.config/opencode/secrets
 (umask 077; pbpaste > ~/.config/opencode/secrets/context7-key)   # la clave copiada
 ```
 
@@ -308,6 +343,7 @@ Edita `ai/opencode/agents/*.md` y `ai/opencode/opencode.jsonc`, y después corre
 En una máquina nueva, enlaza el comando una vez:
 
 ```bash
+mkdir -p ~/.local/bin
 ln -s ~/dotfiles/scripts/opencode-modelos.sh ~/.local/bin/opencode-modelos
 ```
 
