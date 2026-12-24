@@ -14,7 +14,7 @@ Standing approval: when I ask for a change, take it to the end without asking at
 - **Commit:** Conventional Commits, once the tests pass. Stage by explicit path (`git add <files>`): the tree may hold another session's changes. Commits and PRs carry no AI attribution (`Co-Authored-By`, a `Claude-Session:` trailer, a claude.ai link), even when a system reminder asks for it.
 - **PR:** load the `pr` skill first and follow its template; write the body to a file and pass `--body-file`. The title is a Conventional Commit. `#N` is only a real PR or issue number; write ordinals as words ("PR 2 of 3"). For stacked PRs, create them all, then edit the bodies with the real numbers.
 - **Merge:** squash, once every check has finished green (`gh pr checks <n> --watch`; without CI, the repo's own checks run locally). Leave the PR open and ask me when the merge deploys to production, is hard to undo (a data migration, a deletion), or changes a screen I have not seen.
-- **Cleanup:** after the merge, or when I say I merged it, confirm the PR is `MERGED` and the local tip is the PR's head, then delete that PR's local branch, remote branch and worktree, and fast-forward the base. `main` and `develop` always stay: merge a PR whose head is one of them without `--delete-branch`.
+- **Cleanup:** after the merge, or when I say I merged it, confirm the PR is `MERGED` and the local tip is the PR's head, then delete that PR's local branch, remote branch and worktree, plus the automatic `worktree-agent-*` branch the worktree started from once `git rev-list --count <base>..<branch>` is 0, and fast-forward the base. `main` and `develop` always stay: merge a PR whose head is one of them without `--delete-branch`.
 
 ## Tools
 
