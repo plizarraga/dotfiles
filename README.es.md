@@ -61,6 +61,7 @@ Este repositorio guarda mis **skills personalizados**, mi **configuración de Cl
 │       ├── todo-es-un-anuncio/
 │       ├── typescript-documentation/
 │       └── unit-testing-expert/
+├── macos/launchd/              # Tarea de launchd que corre clean-dev-temp.sh cada hora
 ├── scripts/
 │   ├── audit-skills.sh         # Detecta duplicados y ediciones locales en los skills instalados
 │   ├── audit-skills-test.sh    # Pruebas de audit-skills.sh
@@ -69,6 +70,8 @@ Este repositorio guarda mis **skills personalizados**, mi **configuración de Cl
 │   ├── check_repo.py           # Revisiones de archivos que usa check.sh
 │   ├── claude-usage.sh         # Mide el arranque de Claude Code y su uso de 30 días
 │   ├── claude_usage.py         # Reporte de 30 días que usa claude-usage.sh
+│   ├── clean-dev-temp.sh       # Borra las carpetas temporales que dejan las pruebas y herramientas
+│   ├── clean-dev-temp-test.sh  # Pruebas de clean-dev-temp.sh
 │   ├── opencode-modelos.sh     # Cambia los modelos de OpenCode entre OpenAI y OpenCode Go
 │   └── sync-skills.sh          # Deduplica y crea enlaces simbólicos
 └── backups/
@@ -376,6 +379,30 @@ ln -s ~/dotfiles/scripts/opencode-modelos.sh ~/.local/bin/opencode-modelos
 
 > [!NOTE]
 > Mientras `go` está activo, `git status` muestra los tres agentes y `opencode.jsonc` como modificados. Vuelve a `openai` antes de hacer commit.
+
+### Limpiar los temporales de desarrollo
+
+Las pruebas y herramientas de desarrollo dejan miles de archivos en la carpeta temporal del usuario, y macOS la vacía al arrancar, antes de que termine el inicio de sesión. Simula primero (es el modo por defecto) y después aplica:
+
+```bash
+bash ~/dotfiles/scripts/clean-dev-temp.sh
+bash ~/dotfiles/scripts/clean-dev-temp.sh --apply
+```
+
+Solo borra una carpeta si su nombre está en la lista del script, nada dentro cambió en la última hora y ningún proceso la tiene abierta. Para una herramienta o prueba nueva, agrega su prefijo a esa lista.
+
+En una computadora nueva, córrelo cada hora con launchd; el registro queda en `~/Library/Logs/clean-dev-temp.log`:
+
+```bash
+cp ~/dotfiles/macos/launchd/com.plizarraga.clean-dev-temp.plist ~/Library/LaunchAgents/
+launchctl bootstrap gui/$UID ~/Library/LaunchAgents/com.plizarraga.clean-dev-temp.plist
+```
+
+Después saca la caché de compilación de Node de la carpeta temporal, en `~/.zshenv`. El script borra sus archivos de más de 3 días:
+
+```bash
+export NODE_COMPILE_CACHE="$HOME/.cache/node-compile-cache"
+```
 
 ### Revisar el repo
 

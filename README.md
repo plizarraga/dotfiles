@@ -61,6 +61,7 @@ This repository holds my **custom skills**, my **Claude Code and OpenCode config
 │       ├── todo-es-un-anuncio/
 │       ├── typescript-documentation/
 │       └── unit-testing-expert/
+├── macos/launchd/              # launchd job that runs clean-dev-temp.sh every hour
 ├── scripts/
 │   ├── audit-skills.sh         # Detects duplicates and local edits in installed skills
 │   ├── audit-skills-test.sh    # Tests for audit-skills.sh
@@ -69,6 +70,8 @@ This repository holds my **custom skills**, my **Claude Code and OpenCode config
 │   ├── check_repo.py           # File checks used by check.sh
 │   ├── claude-usage.sh         # Measures Claude Code startup context and 30-day usage
 │   ├── claude_usage.py         # 30-day report used by claude-usage.sh
+│   ├── clean-dev-temp.sh       # Deletes the temp folders that tests and dev tools leave behind
+│   ├── clean-dev-temp-test.sh  # Tests for clean-dev-temp.sh
 │   ├── opencode-modelos.sh     # Switches the OpenCode models between OpenAI and OpenCode Go
 │   └── sync-skills.sh          # Deduplicates and creates symlinks
 └── backups/
@@ -376,6 +379,30 @@ ln -s ~/dotfiles/scripts/opencode-modelos.sh ~/.local/bin/opencode-modelos
 
 > [!NOTE]
 > While `go` is active, `git status` shows the three agent files and `opencode.jsonc` as modified. Go back to `openai` before committing.
+
+### Clean the dev temp folders
+
+Test runs and dev tools leave thousands of files in the macOS user temp folder, and macOS empties it at boot, before the login finishes. Preview first (the default), then apply:
+
+```bash
+bash ~/dotfiles/scripts/clean-dev-temp.sh
+bash ~/dotfiles/scripts/clean-dev-temp.sh --apply
+```
+
+It deletes a folder only if its name is on the script's list, nothing inside changed in the last hour, and no process has it open. For a new tool or test, add its prefix to that list.
+
+On a new machine, run it every hour with launchd; the log is `~/Library/Logs/clean-dev-temp.log`:
+
+```bash
+cp ~/dotfiles/macos/launchd/com.plizarraga.clean-dev-temp.plist ~/Library/LaunchAgents/
+launchctl bootstrap gui/$UID ~/Library/LaunchAgents/com.plizarraga.clean-dev-temp.plist
+```
+
+Then move the Node compile cache out of the temp folder, in `~/.zshenv`. The script drops its files older than 3 days:
+
+```bash
+export NODE_COMPILE_CACHE="$HOME/.cache/node-compile-cache"
+```
 
 ### Check the repo
 
