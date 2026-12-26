@@ -56,6 +56,11 @@ Este repositorio guarda mis **skills personalizados**, mi **configuración de Cl
 │       ├── new-job-application/
 │       ├── nuevo-cliente/
 │       ├── offer-quote/
+│       ├── para-buscar/
+│       ├── para-guardar/
+│       ├── para-init/
+│       ├── para-proyecto/
+│       ├── para-revision/
 │       ├── react-vite-shadcn-project-structure/
 │       ├── readme/
 │       ├── todo-es-un-anuncio/
@@ -125,6 +130,11 @@ Los enlaces simbólicos permiten que todos los agentes usen una única copia:
 | [`new-job-application`](ai/skills/new-job-application/SKILL.md) | Convierte un job description pegado en una carpeta de aplicación completa del repo career: compatibilidad, CV, introducción, mock interview y mensaje para el reclutador, siguiendo el workflow de ese repo. |
 | [`nuevo-cliente`](ai/skills/nuevo-cliente/SKILL.md) | Arranca el repo de un cliente en el Workspace desde la plantilla: la copia, pregunta la relación con el cliente una pregunta a la vez, marca lo que no se sabe como PENDIENTE y registra la carpeta de artifacts de claude.ai. |
 | [`offer-quote`](ai/skills/offer-quote/SKILL.md) | Escribe la cotización de una app o automatización con *$100M Offers* de Hormozi: el diagnóstico antes de la reunión o la oferta para el cliente, con estructura fija, precio por regla verificado con un script probado, garantía, bonos con fecha y marca de borrador hasta aprobarla. |
+| [`para-buscar`](ai/skills/para-buscar/SKILL.md) | Encuentra un documento personal en las carpetas PARA, del índice al archivo, y agrega lo que le faltaba al índice. |
+| [`para-guardar`](ai/skills/para-guardar/SKILL.md) | Guarda un documento en las carpetas PARA: lo lee, le pone nombre, lo mueve a su lugar y actualiza el índice. |
+| [`para-init`](ai/skills/para-init/SKILL.md) | Prepara las carpetas PARA en una Mac nueva, con otro proveedor de nube o desde cero. Solo corre al escribirlo. |
+| [`para-proyecto`](ai/skills/para-proyecto/SKILL.md) | Abre, cambia, pausa o cierra un proyecto de la lista PARA, y distingue un proyecto de un área. |
+| [`para-revision`](ai/skills/para-revision/SKILL.md) | Revisión semanal de PARA: vacía Descargas, actualiza los proyectos activos, archiva lo terminado y revisa los índices. |
 | [`react-vite-shadcn-project-structure`](ai/skills/react-vite-shadcn-project-structure/SKILL.md) | Organización de apps React + Vite + TypeScript con shadcn/ui. |
 | [`readme`](ai/skills/readme/SKILL.md) | Crea, actualiza o audita el README de un proyecto: secciones elegidas según lo que hay en el repo, cada comando y variable verificados, y la prueba de Quick Start en diez minutos. |
 | [`todo-es-un-anuncio`](ai/skills/todo-es-un-anuncio/SKILL.md) | Convierte una carpeta de material suelto en anuncios de Meta para el laboratorio mixto: inventario, un propósito por pieza, ideas con gancho, cuerpo y CTA, y armado con ffmpeg, subidos en pausa. |
