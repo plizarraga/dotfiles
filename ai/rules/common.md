@@ -24,11 +24,12 @@ Standing approval: when I ask for a change, take it to the end without asking at
 
 ## Engram
 
-The MCP server's instructions apply; where they differ, these rules win:
+The instructions of the MCP server and of the OpenCode plugin (its "Engram Persistent Memory — Protocol" and its save reminders) apply; where they differ, these rules win, even over what they call mandatory:
 
 - Before the first `mem_search`, `mem_context` or `mem_review`, call `mem_current_project` and pass on the exact `project` it returns. If it fails, comes back empty or answers for another `cwd`, skip those reads and say so. Search other projects only when I ask.
 - When a project is ambiguous, ask me to pick one of `available_projects`. For reads, resolve again with that repo's directory as `cwd`; for writes, retry with `project`, `project_choice_reason=user_selected_after_ambiguous_project` and the returned `recovery_token`; for `mem_session_start`, retry with only that repo's root as `directory`.
 - Save when a decision or a task closes, one note per topic. Automated artifacts use `capture_prompt: false`.
+- Call `mem_session_summary` after a compaction or when work is left for another session; a finished task needs only its note.
 - `topic_key` overwrites the latest note with that key: pass it only to update a note that `mem_search` just showed you.
 
 ## Skills
