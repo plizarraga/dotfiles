@@ -418,7 +418,7 @@ export NODE_COMPILE_CACHE="$HOME/.cache/node-compile-cache"
 
 ### Back up the workspace
 
-Every time the external disk is plugged in, `backup-workspace.sh` saves `~/Documents/workspace` in an encrypted [restic](https://restic.net) repo on it, at most once every 20 hours. It keeps 7 daily, 5 weekly and 12 monthly snapshots. It leaves out what can be installed again (`node_modules`, `.venv`, `.next`...) and the secrets (`.env`, `*.pem`, `*.key`, `secrets/`), which live in a password manager.
+Every time the external disk is plugged in, `backup-workspace.sh` saves `~/Documents/workspace` in an encrypted [restic](https://restic.net) repo on it, at most once every 20 hours. It keeps 7 daily, 5 weekly and 12 monthly snapshots. It leaves out what can be installed again (`node_modules`, `.venv`, `.next`...) and the secrets (`.env`, `.dev.vars`, `*.pem`, `*.key`, `secrets/`), which live in a password manager.
 
 Set it up on a new machine with the disk plugged in. The second command prompts for the password; for a disk that already has a backup, use its password and skip `--init`:
 

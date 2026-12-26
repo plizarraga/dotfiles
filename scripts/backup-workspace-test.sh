@@ -119,7 +119,7 @@ for dir in node_modules .venv venv .next .turbo .codegraph __pycache__ secrets s
   mkdir -p "$BACKUP_SOURCE/app/$dir"
   echo unwanted >"$BACKUP_SOURCE/app/$dir/file"
 done
-for file in .DS_Store .env .env.local prod.env cert.pem server.key; do echo unwanted >"$BACKUP_SOURCE/app/$file"; done
+for file in .DS_Store .env .env.local prod.env .dev.vars .dev.vars.local cert.pem server.key; do echo unwanted >"$BACKUP_SOURCE/app/$file"; done
 
 backup
 check "a backup passes" passed

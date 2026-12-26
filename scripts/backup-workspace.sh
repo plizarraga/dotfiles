@@ -29,7 +29,7 @@ unset RESTIC_REPOSITORY_FILE RESTIC_PASSWORD RESTIC_PASSWORD_FILE
 # The secrets live in a password manager; the rest can be installed or built again.
 excludes=(
   node_modules .venv venv .next .turbo .codegraph __pycache__ .DS_Store
-  .env '.env.*' '*.env' '*.pem' '*.key' 'secrets/*'
+  .env '.env.*' '*.env' '.dev.vars*' '*.pem' '*.key' 'secrets/*'
 )
 
 die() {

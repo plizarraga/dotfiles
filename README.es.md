@@ -418,7 +418,7 @@ export NODE_COMPILE_CACHE="$HOME/.cache/node-compile-cache"
 
 ### Respaldar el workspace
 
-Cada vez que se conecta el disco externo, `backup-workspace.sh` guarda `~/Documents/workspace` en un repositorio cifrado de [restic](https://restic.net) en ese disco, como máximo una vez cada 20 horas. Conserva 7 copias diarias, 5 semanales y 12 mensuales. Deja fuera lo que se puede volver a instalar (`node_modules`, `.venv`, `.next`...) y los secretos (`.env`, `*.pem`, `*.key`, `secrets/`), que viven en un gestor de contraseñas.
+Cada vez que se conecta el disco externo, `backup-workspace.sh` guarda `~/Documents/workspace` en un repositorio cifrado de [restic](https://restic.net) en ese disco, como máximo una vez cada 20 horas. Conserva 7 copias diarias, 5 semanales y 12 mensuales. Deja fuera lo que se puede volver a instalar (`node_modules`, `.venv`, `.next`...) y los secretos (`.env`, `.dev.vars`, `*.pem`, `*.key`, `secrets/`), que viven en un gestor de contraseñas.
 
 En una computadora nueva, configúralo con el disco conectado. El segundo comando pide la contraseña; si el disco ya tiene un respaldo, usa la de ese respaldo y omite `--init`:
 
