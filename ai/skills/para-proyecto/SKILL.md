@@ -19,7 +19,7 @@ Never invent a goal or a date: propose, and write it down only after he says yes
 
 ## Open
 
-Add the row: project, goal, deadline, next step, where it is. The next step is one action, with its verb. Create a folder in `1-proyectos/` only if there are documents to keep; code goes in the workspace. Done when the five cells are filled or say «por confirmar».
+Add the row: project, area, goal, deadline, next step, where it is. The next step is one action, with its verb. Create a folder in `1-proyectos/` only if there are documents to keep; code goes in the workspace. The area is the folder with the context that outlives the project: one in `2-areas/`, or one of «Áreas que viven en Workspace». If none fits, ask Pedro before creating one. Done when the six cells are filled or say «por confirmar».
 
 ## Change or pause
 
