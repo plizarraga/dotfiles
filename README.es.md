@@ -137,7 +137,7 @@ Los enlaces simbólicos permiten que todos los agentes usen una única copia:
 | [`para-guardar`](ai/skills/para-guardar/SKILL.md) | Guarda un documento en las carpetas PARA: lo lee, le pone nombre, lo mueve a su lugar y actualiza el índice. |
 | [`para-init`](ai/skills/para-init/SKILL.md) | Prepara las carpetas PARA en una Mac nueva, con otro proveedor de nube o desde cero. Solo corre al escribirlo. |
 | [`para-proyecto`](ai/skills/para-proyecto/SKILL.md) | Abre, cambia, pausa o cierra un proyecto de la lista PARA, y distingue un proyecto de un área. |
-| [`para-revision`](ai/skills/para-revision/SKILL.md) | Revisión semanal de PARA: vacía Descargas, actualiza los proyectos activos, archiva lo terminado y revisa los índices. |
+| [`para-revision`](ai/skills/para-revision/SKILL.md) | Revisión semanal de PARA: vacía Descargas y el Escritorio, actualiza los proyectos activos, archiva lo terminado y revisa los índices. Una vez al mes, analiza todos los proyectos juntos. |
 | [`react-vite-shadcn-project-structure`](ai/skills/react-vite-shadcn-project-structure/SKILL.md) | Organización de apps React + Vite + TypeScript con shadcn/ui. |
 | [`readme`](ai/skills/readme/SKILL.md) | Crea, actualiza o audita el README de un proyecto: secciones elegidas según lo que hay en el repo, cada comando y variable verificados, y la prueba de Quick Start en diez minutos. |
 | [`todo-es-un-anuncio`](ai/skills/todo-es-un-anuncio/SKILL.md) | Convierte una carpeta de material suelto en anuncios de Meta para el laboratorio mixto: inventario, un propósito por pieza, ideas con gancho, cuerpo y CTA, y armado con ffmpeg, subidos en pausa. |

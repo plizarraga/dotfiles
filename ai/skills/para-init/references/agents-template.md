@@ -27,12 +27,26 @@ La primera respuesta afirmativa decide:
 
 - En caso de duda entre dos, va en la más accionable: proyecto, área, recurso, archivo.
 - Lo que no termina (un negocio, una marca, un software que mejora siempre) es un área. Dentro de ella, cada resultado concreto con fecha es un proyecto.
+- Cada proyecto pertenece a un área, anotada en la columna «Área» de `1-proyectos/README.md`. El área guarda el contexto que dura más que el proyecto.
 - Un documento personal vigente vive en su área, aunque se haya usado en un trámite; el proyecto solo lo enlaza.
 - Crea una carpeta cuando haya algo que guardar en ella.
 
+## Antes de trabajar en un proyecto
+
+Lee las dos cosas: el proyecto da el detalle y el área da el contexto.
+
+1. Su fila y su sección en `1-proyectos/README.md`, y la carpeta de «Dónde está».
+2. El `README.md` o `AGENTS.md` de su área.
+
+Si Pedro pide comparar o combinar proyectos, áreas o recursos, lee así cada uno antes de responder.
+
+## Manual de Pedro
+
+{{enlace al manual en palabras simples, si existe}}. Actualízalo en la misma tarea en que cambie algo que Pedro ve o hace: las carpetas, cómo clasificar, dónde va cada cosa, un comando `para-*`, los pasos de la revisión o el respaldo. No lleva datos personales, montos ni información de clientes.
+
 ## Dónde va cada cosa
 
-- Lo nuevo llega a `~/Downloads`.
+- Lo nuevo llega a `~/Downloads`; las capturas de pantalla, a `~/Desktop`. Los dos se vacían en la revisión semanal.
 - Documentos personales: aquí. Código y trabajo de clientes: `~/Documents/workspace`.
 - Lo pesado (videos, cursos): {{disco externo}}, con las mismas carpetas PARA.
 
