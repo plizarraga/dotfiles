@@ -42,7 +42,7 @@ Si Pedro pide comparar o combinar proyectos, áreas o recursos, lee así cada un
 
 ## Manual de Pedro
 
-{{enlace al manual en palabras simples, si existe}}. Actualízalo en la misma tarea en que cambie algo que Pedro ve o hace: las carpetas, cómo clasificar, dónde va cada cosa, un comando `para-*`, los pasos de la revisión o el respaldo. No lleva datos personales, montos ni información de clientes.
+{{enlace al manual en palabras simples, si existe}}. Actualízalo en la misma tarea en que cambie algo que Pedro ve o hace: las carpetas, cómo clasificar, dónde va cada cosa, un comando `para-*`, los pasos de la revisión o el respaldo. Después de cada versión nueva, reemplaza su copia en `3-recursos/manual-para/`. No lleva datos personales, montos ni información de clientes.
 
 ## Dónde va cada cosa
 
