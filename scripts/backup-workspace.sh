@@ -18,6 +18,7 @@ disk="${BACKUP_DISK:-/Volumes/Peter SSD}"
 repo="${BACKUP_REPO:-$disk/respaldo-workspace}"
 state="${BACKUP_STATE:-$HOME/.local/state/backup-workspace/last-ok}"
 recent_minutes=1200 # 20 hours
+low_space_kb=19531250 # 20 GB, as Finder counts them
 tag=workspace
 
 # launchd lacks Homebrew's folder
@@ -37,11 +38,21 @@ die() {
   exit 1
 }
 
-# notify <title>: only launchd runs write to the log
+low_space() {
+  local free
+  free="$(df -Pk "$disk" 2>/dev/null | awk 'NR == 2 { print $4 }')"
+  [[ "$free" =~ ^[0-9]+$ && "$free" -lt "$low_space_kb" ]]
+}
+
+# notify <title>: every notification also warns about low space. Only launchd runs write to the log
 notify() {
-  local details="Detalles en la terminal"
+  local title="$1" details="Detalles en la terminal"
+  if low_space; then
+    title="$1: queda poco espacio en el disco"
+    echo "WARNING: less than 20 GB free on $disk" >&2
+  fi
   [[ "$mode" == "--auto" ]] && details="Detalles en ~/Library/Logs/backup-workspace.log"
-  osascript -e "display notification \"$details\" with title \"$1\"" >/dev/null 2>&1
+  osascript -e "display notification \"$details\" with title \"$title\"" >/dev/null 2>&1
 }
 
 fail() {
@@ -91,7 +102,7 @@ if [[ $code -eq 3 ]]; then
 fi
 [[ $code -eq 0 ]] || fail "restic backup failed (exit $code)"
 
-restic forget --tag "$tag" --group-by paths --keep-daily 7 --keep-weekly 5 --keep-monthly 12 --prune ||
+restic forget --tag "$tag" --group-by paths --keep-daily 7 --keep-weekly 4 --keep-monthly 3 --prune ||
   fail "restic forget failed"
 restic check || fail "restic check failed"
 

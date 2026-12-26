@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs backup-workspace.sh with real restic on a temp folder, with a fake mount and osascript. Without restic
+# Runs backup-workspace.sh with real restic on a temp folder, with a fake mount, df and osascript. Without restic
 # (the CI) it runs only the cases that must stop before restic. Usage: bash scripts/backup-workspace-test.sh
 
 script="$(cd "$(dirname "$0")" && pwd)/backup-workspace.sh"
@@ -13,7 +13,9 @@ mkdir -p "$tmp/bin" "$HOME" "$BACKUP_SOURCE" "$BACKUP_DISK" "$tmp/state"
 printf '#!/bin/sh\ncat "%s"\n' "$tmp/mounts" >"$tmp/bin/mount"
 printf '#!/bin/sh\necho "$@" >>"%s"\n' "$tmp/notes" >"$tmp/bin/osascript"
 printf '#!/bin/sh\necho "$@" >>"%s"\nexit 1\n' "$tmp/restic-calls" >"$tmp/bin/restic"
+printf '#!/bin/sh\necho header\necho "/dev/disk9s1 1 1 $(cat "%s") 1%%%% /disk"\n' "$tmp/free" >"$tmp/bin/df"
 chmod 755 "$tmp/bin/"*
+echo 19531250 >"$tmp/free" # exactly 20 GB, still enough
 fails=0
 
 plug() { echo "/dev/disk9s1 on $BACKUP_DISK (apfs, local)" >"$tmp/mounts"; }
@@ -43,6 +45,7 @@ failed() { [ "$code" -ne 0 ]; }
 passed() { [ "$code" -eq 0 ]; }
 says() { failed && grep -q -- "$1" "$tmp/out"; }
 notified() { grep -q -- "$1" "$tmp/notes"; }
+not_notified() { ! notified "$1"; }
 silent() { passed && [ ! -s "$tmp/out" ] && [ ! -s "$tmp/notes" ]; }
 missing() { [ ! -e "$1" ]; }
 state_is() { [ "$(cat "$BACKUP_STATE")" = "$1" ]; }
@@ -125,6 +128,7 @@ backup
 check "a backup passes" passed
 check "a backup writes the ISO date in last-ok" grep -Eq '^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:]{8}[+-][0-9]{4}$' "$BACKUP_STATE"
 check "a backup notifies" notified "Respaldo listo"
+check "20 GB free gives no warning" not_notified "poco espacio"
 repo restore latest --target "$tmp/restored" >/dev/null
 check ".git is in the backup" test -f "$tmp/restored$BACKUP_SOURCE/app/.git/HEAD"
 diff -r "$tmp/expected" "$tmp/restored$BACKUP_SOURCE" >"$tmp/out" 2>&1
@@ -142,6 +146,13 @@ repo restore latest --tag workspace --path "$BACKUP_SOURCE" --target "$tmp/secon
 check "the new snapshot has the change" grep -q changed "$tmp/second$BACKUP_SOURCE/app/src/main.ts"
 check "prunes the old snapshots of this backup" count_is workspace 2
 check "leaves the snapshots of other backups" count_is other 3
+
+echo 19531249 >"$tmp/free"
+backup
+check "low space does not stop the backup" passed
+check "low space is in the notification" notified "Respaldo listo: queda poco espacio en el disco"
+check "low space is in the output" grep -q "WARNING: less than 20 GB" "$tmp/out"
+echo 19531250 >"$tmp/free"
 
 echo before >"$BACKUP_STATE"
 chmod 000 "$BACKUP_SOURCE/app/environment.md"
