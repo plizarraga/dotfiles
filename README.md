@@ -57,6 +57,7 @@ This repository holds my **custom skills**, my **Claude Code and OpenCode config
 │       ├── nuevo-cliente/
 │       ├── offer-quote/
 │       ├── para-buscar/
+│       ├── para-fotos/
 │       ├── para-guardar/
 │       ├── para-init/
 │       ├── para-proyecto/
@@ -134,10 +135,11 @@ Symbolic links let every agent use a single copy:
 | [`nuevo-cliente`](ai/skills/nuevo-cliente/SKILL.md) | Start a client repo in the Workspace from the client template: copy it, interview the client relationship one question at a time, mark every unknown as PENDIENTE, and register the claude.ai artifacts folder. |
 | [`offer-quote`](ai/skills/offer-quote/SKILL.md) | Write a sales quote for an app or automation, built on Hormozi's *$100M Offers*: a pre-meeting diagnosis or the client offer, with a fixed structure, a rule-based price checked by a tested script, a guarantee, dated bonuses, and a draft mark until approved. |
 | [`para-buscar`](ai/skills/para-buscar/SKILL.md) | Find a personal document in the PARA folders by going from index to file, and add what the index was missing. |
+| [`para-fotos`](ai/skills/para-fotos/SKILL.md) | Sort the new iCloud photos and videos into theme albums, propose what to delete, and copy the new ones to the external disk. |
 | [`para-guardar`](ai/skills/para-guardar/SKILL.md) | File a document in the PARA folders: read it, name it, move it to its place, and update the index. |
 | [`para-init`](ai/skills/para-init/SKILL.md) | Set up the PARA folders on a new Mac, with a new cloud provider, or from scratch. Runs only when typed. |
 | [`para-proyecto`](ai/skills/para-proyecto/SKILL.md) | Open, change, pause, or close a project in the PARA list, and tell projects from areas. |
-| [`para-revision`](ai/skills/para-revision/SKILL.md) | Weekly PARA review: empty Downloads and the Desktop, update the active projects, archive what ended, and check the indexes. Once a month, analyze all the projects together. |
+| [`para-revision`](ai/skills/para-revision/SKILL.md) | Weekly PARA review: empty Downloads and the Desktop, update the active projects, archive what ended, and check the indexes. Once a month, analyze all the projects together and sort the new photos. |
 | [`react-vite-shadcn-project-structure`](ai/skills/react-vite-shadcn-project-structure/SKILL.md) | Organization of React + Vite + TypeScript apps with shadcn/ui. |
 | [`readme`](ai/skills/readme/SKILL.md) | Create, update, or audit a project README: sections chosen from evidence in the repo, every command and variable verified, and a ten-minute Quick Start test. |
 | [`todo-es-un-anuncio`](ai/skills/todo-es-un-anuncio/SKILL.md) | Turn a folder of loose material into Meta ads for the mixed lab: inventory, a purpose per piece, hook-body-CTA ideas, and ffmpeg builds, uploaded paused. |

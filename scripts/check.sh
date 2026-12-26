@@ -55,5 +55,6 @@ run "audit-skills tests" bash scripts/audit-skills-test.sh
 run "backup-workspace tests" bash scripts/backup-workspace-test.sh
 run "clean-dev-temp tests" bash scripts/clean-dev-temp-test.sh
 run "offer-quote tests" python3 -m unittest discover -s ai/skills/offer-quote/scripts
+run "para-fotos tests" python3 -m unittest discover -s ai/skills/para-fotos/scripts
 
 [ "$fails" -eq 0 ] || { echo "$fails failed"; exit 1; }
