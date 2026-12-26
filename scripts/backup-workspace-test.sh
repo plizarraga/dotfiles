@@ -69,6 +69,7 @@ check "--init refuses without the disk" says "not mounted"
 plug
 backup
 check "an empty source is an error" says "empty"
+check "a backup that cannot start gives no start notice" not_notified "Respaldando"
 check "an empty source notifies the failure" notified "Falló el respaldo"
 touch "$BACKUP_SOURCE/.DS_Store"
 backup
@@ -127,7 +128,8 @@ for file in .DS_Store .env .env.local prod.env .dev.vars .dev.vars.local cert.pe
 backup
 check "a backup passes" passed
 check "a backup writes the ISO date in last-ok" grep -Eq '^20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:]{8}[+-][0-9]{4}$' "$BACKUP_STATE"
-check "a backup notifies" notified "Respaldo listo"
+check "a backup first says to keep the disk plugged in" grep -q "No desconectes el disco.*Respaldando" <(head -1 "$tmp/notes")
+check "a backup ends by saying the disk can go" grep -q "Ya puedes expulsar el disco.*Respaldo listo" <(tail -1 "$tmp/notes")
 check "20 GB free gives no warning" not_notified "poco espacio"
 repo restore latest --target "$tmp/restored" >/dev/null
 check ".git is in the backup" test -f "$tmp/restored$BACKUP_SOURCE/app/.git/HEAD"

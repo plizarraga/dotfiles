@@ -44,7 +44,12 @@ low_space() {
   [[ "$free" =~ ^[0-9]+$ && "$free" -lt "$low_space_kb" ]]
 }
 
-# notify <title>: every notification also warns about low space. Only launchd runs write to the log
+# show <title> <details>
+show() {
+  osascript -e "display notification \"$2\" with title \"$1\"" >/dev/null 2>&1
+}
+
+# notify <title> [details]: how the backup ended, with a warning about low space. Only launchd runs write to the log
 notify() {
   local title="$1" details="Detalles en la terminal"
   if low_space; then
@@ -52,7 +57,7 @@ notify() {
     echo "WARNING: less than 20 GB free on $disk" >&2
   fi
   [[ "$mode" == "--auto" ]] && details="Detalles en ~/Library/Logs/backup-workspace.log"
-  osascript -e "display notification \"$details\" with title \"$title\"" >/dev/null 2>&1
+  show "$title" "${2:-$details}"
 }
 
 fail() {
@@ -85,6 +90,7 @@ source_dir="$(cd "$source_dir" 2>/dev/null && pwd -P)" || fail "the source is mi
 command -v restic >/dev/null || fail "restic is not installed"
 
 echo "$(date '+%Y-%m-%d %H:%M') backing up $source_dir"
+show "Respaldando" "No desconectes el disco"
 # Keeps the Mac awake until this script ends
 caffeinate -i -w $$ >/dev/null 2>&1 &
 
@@ -108,5 +114,5 @@ restic check || fail "restic check failed"
 
 { mkdir -p "$(dirname "$state")" && date '+%Y-%m-%dT%H:%M:%S%z' >"$state"; } || fail "cannot write $state"
 echo "$(date '+%Y-%m-%d %H:%M') backup finished"
-notify "Respaldo listo"
+notify "Respaldo listo" "Ya puedes expulsar el disco"
 exit 0
