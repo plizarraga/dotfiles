@@ -56,6 +56,6 @@ Code lives outside the cloud, in `~/Documents/workspace`, on GitHub. On a new Ma
 - `~/Drive/AGENTS.md` opens, and every path it names exists.
 - Every area has a `README.md`, and every path in it exists.
 - A test file created in `~/Drive` shows up on the provider's website; then delete that file.
-- The `para-*` skills are linked: `~/dotfiles/scripts/sync-skills.sh --dry-run` lists none of them.
+- The `para-*` skills are linked: `bash ~/dotfiles/scripts/sync-skills.sh --dry-run` lists none of them.
 
 Report in Spanish what works, what is missing and the next step.
