@@ -1,6 +1,6 @@
 ---
 name: para-revision
-description: "Weekly PARA review of `~/Drive` with Pedro: empty Downloads and the Desktop, update the active projects, archive what ended, and once a month analyze all the projects together. Triggers: \"revisión semanal\", \"revisa mis proyectos\", \"analiza todos mis proyectos\", \"ordena mis descargas\". For one file use para-guardar; for one project use para-proyecto."
+description: "Weekly PARA review of `~/Drive` with Pedro: empty Downloads and the Desktop, update the active projects, archive what ended, and once a month analyze all the projects together and sort the new photos. Triggers: \"revisión semanal\", \"revisa mis proyectos\", \"analiza todos mis proyectos\", \"ordena mis descargas\". For one file use para-guardar; for one project use para-proyecto; for photos alone use para-fotos."
 ---
 
 # PARA weekly review
@@ -35,10 +35,14 @@ Do it when the line «Último análisis de todos los proyectos» in `1-proyectos
 
 Close with whether all of them fit in his time at once, which ones compete or help each other, and the one to put first. Each change he accepts goes through `para-proyecto`. Write the date in that line.
 
-## 5. Indexes
+## 5. Photos, once a month
+
+Run `para-fotos` when the line «Última revisión de fotos» in `1-proyectos/README.md` is missing or 28 days old or more. If it says «copia al disco pendiente» and the external disk is connected, run only its copy. Without the disk, sort anyway: the copy stays pending.
+
+## 6. Indexes
 
 Check that every path named in `~/Drive/AGENTS.md` and in the `README.md` files of the four folders exists, and that each folder inside `3-recursos` and `4-archivo` is in its index. Check that every active project names its area. Fix the text; moving files needs approval.
 
-## 6. Close
+## 7. Close
 
 Write the date in the line «Última revisión: aaaa-mm-dd» at the top of `1-proyectos/README.md`. Report the three things to do this week, in order, and what is still pending. If `~/.local/state/backup-workspace/last-ok` is missing or older than 7 days, tell Pedro to plug in the external disk.
