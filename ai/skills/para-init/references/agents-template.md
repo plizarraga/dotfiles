@@ -2,6 +2,7 @@
 
 Documentos personales ordenados con PARA. Esta carpeta (`~/Drive`) y {{carpeta en la nube}} son la misma: lo que cambias aquí cambia en la web y en sus otros dispositivos.
 
+- `0-inbox/`: la entrada para lo que llega por el celular, el iPad o Drive y Pedro quiere conservar. Es de paso y no lleva subcarpetas.
 - `1-proyectos/<proyecto>/`: asuntos con un final definido. Al terminar, pasan a `4-archivo`. La lista de los activos, con meta, fecha límite y siguiente paso, está en `1-proyectos/README.md`.
 - `2-areas/<area>/`: responsabilidades que no terminan. Cada una tiene un `README.md` con su documento vigente.
 - `3-recursos/<tema>/`: material de consulta. Su índice es `3-recursos/README.md`.
@@ -46,7 +47,9 @@ Si Pedro pide comparar o combinar proyectos, áreas o recursos, lee así cada un
 
 ## Dónde va cada cosa
 
-- Lo nuevo llega a `~/Downloads`; las capturas de pantalla, a `~/Desktop`. Los dos se vacían en la revisión semanal.
+- Lo nuevo entra por tres puertas: `~/Downloads`, `~/Desktop` (las capturas de pantalla) y `0-inbox` (lo que llega por el celular, el iPad o Drive). Cada archivo sale de su puerta directo a su lugar final, en la revisión semanal o cuando Pedro lo pida.
+- `0-inbox` se sube a la nube. Las contraseñas y lo confidencial de clientes se bajan en la Mac, a `~/Downloads`; las fotos y videos personales van a {{colección de fotos}}.
+- Lo que otra persona comparte por Drive se guarda en `0-inbox` como copia, para que no se pierda si el dueño lo borra. Va como acceso directo si es una carpeta, un documento que el dueño sigue editando o un video pesado; en la revisión se decide si el video se baja al disco externo. «Compartidos conmigo» es ruido: solo cuenta lo que Pedro puso en `0-inbox`.
 - Documentos personales: aquí. Código y trabajo de clientes: `~/Documents/workspace`.
 - Lo pesado (videos, cursos): {{disco externo}}, con las mismas carpetas PARA.
 

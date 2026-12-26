@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # PARA init
 
-Ends with a working `~/Drive`: the four PARA folders, their indexes and `AGENTS.md`, synced with the cloud.
+Ends with a working `~/Drive`: `0-inbox`, the four PARA folders, their indexes and `AGENTS.md`, synced with the cloud.
 
 `~/Drive` is the fixed address. Every skill, repo and document points to it, so a new provider or a new Mac changes what is behind `~/Drive`, never the address.
 
@@ -16,7 +16,7 @@ Talk to Pedro in Spanish, one question at a time.
 
 ## 1. Find the case
 
-Look before asking: does `~/Drive` exist, is it a folder or a symlink, does it hold `AGENTS.md` and the four folders, and what is in `~/Library/CloudStorage/`? Then confirm the case with Pedro:
+Look before asking: does `~/Drive` exist, is it a folder or a symlink, does it hold `AGENTS.md`, `0-inbox` and the four folders, and what is in `~/Library/CloudStorage/`? Then confirm the case with Pedro:
 
 - **New Mac, same provider** → step 2A.
 - **New provider** → step 2B.
@@ -42,7 +42,7 @@ The old provider stays untouched until Pedro has checked the new one.
 
 ## 2C. From scratch
 
-1. Create `1-proyectos`, `2-areas`, `3-recursos` and `4-archivo`.
+1. Create `0-inbox`, `1-proyectos`, `2-areas`, `3-recursos` and `4-archivo`.
 2. Write `AGENTS.md` from the template and fill every `{{…}}` with Pedro.
 3. Ask for his active projects and write `1-proyectos/README.md`. Create an area only when there is something to put in it, with its `README.md`.
 4. Existing loose files are sorted with `para-guardar`, in batches he approves.

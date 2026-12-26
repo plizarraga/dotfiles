@@ -1,11 +1,13 @@
 ---
 name: para-guardar
-description: "File one or more personal documents in Pedro's PARA folders (`~/Drive`) with the right name and place. Triggers: \"guarda este documento\", \"¿dónde va este archivo?\", a receipt, contract or statement he hands over to keep. Not for code or files of a repo."
+description: "File one or more personal documents in Pedro's PARA folders (`~/Drive`) with the right name and place. Triggers: \"guarda este documento\", \"¿dónde va este archivo?\", \"vacía mi inbox\", a receipt, contract or statement he hands over to keep. Not for code or files of a repo."
 ---
 
 # PARA save
 
 Read `~/Drive/AGENTS.md`: its rules decide the place, the name and what stays out of the cloud.
+
+For «vacía mi inbox», the files are everything in `~/Drive/0-inbox`; it ends empty, except for what Pedro says to leave.
 
 1. **Read the file**, not just its name: what it is, who issued it, its own date. What the content does not say, ask Pedro.
 2. **Look for its place.** Read the `README.md` of the likely folder and search for an identical copy (checksum) and for the document it replaces.
