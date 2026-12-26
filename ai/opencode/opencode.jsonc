@@ -10,6 +10,9 @@
       "model": "openai/gpt-6.3-astra#medium"
     }
   },
+  "experimental": {
+    "artifacts": true
+  },
   "mcp": {
     "servers": {
       "codegraph": {
