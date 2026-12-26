@@ -4,12 +4,12 @@
 <dict>
   <key>Label</key>
   <string>com.plizarraga.backup-workspace</string>
-  <!-- Through sh, because launchd does not expand $HOME -->
+  <!-- Through sh, because launchd does not expand $HOME. install-backup-workspace.sh creates the app and says why -->
   <key>ProgramArguments</key>
   <array>
     <string>/bin/sh</string>
     <string>-c</string>
-    <string>exec /bin/bash "$HOME/dotfiles/scripts/backup-workspace.sh" --auto >>"$HOME/Library/Logs/backup-workspace.log" 2>&amp;1</string>
+    <string>exec /usr/bin/open -gW "$HOME/Applications/Respaldo Workspace.app"</string>
   </array>
   <!-- On every mount, and every 6 hours for a disk that stays plugged in -->
   <key>StartOnMount</key>

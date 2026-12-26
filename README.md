@@ -73,6 +73,7 @@ This repository holds my **custom skills**, my **Claude Code and OpenCode config
 │   ├── audit_skill_edits.py    # Local edits check used by audit-skills.sh
 │   ├── backup-workspace.sh     # Backs up ~/Documents/workspace to the external disk
 │   ├── backup-workspace-test.sh # Tests for backup-workspace.sh
+│   ├── install-backup-workspace.sh # Installs the automatic backup
 │   ├── check.sh                # Checks the whole repo
 │   ├── check_repo.py           # File checks used by check.sh
 │   ├── claude-usage.sh         # Measures Claude Code startup context and 30-day usage
@@ -426,9 +427,10 @@ Set it up on a new machine with the disk plugged in. The second command prompts 
 brew install restic
 security add-generic-password -a "$USER" -s restic-workspace -w
 bash ~/dotfiles/scripts/backup-workspace.sh --init
-cp ~/dotfiles/macos/launchd/com.plizarraga.backup-workspace.plist ~/Library/LaunchAgents/
-launchctl bootstrap gui/$UID ~/Library/LaunchAgents/com.plizarraga.backup-workspace.plist
+bash ~/dotfiles/scripts/install-backup-workspace.sh
 ```
+
+The last command creates `~/Applications/Respaldo Workspace.app`, which runs the backup with its own permission for Documents and the disk. If macOS asks for them, allow both.
 
 **Losing the password loses the backup:** keep a copy in the password manager. The log is `~/Library/Logs/backup-workspace.log`, and `~/.local/state/backup-workspace/last-ok` has the date of the last success. To back up now, run the script without arguments.
 
