@@ -20,7 +20,16 @@ Standing approval: when I ask for a change, take it to the end without asking at
 
 - Package manager: pnpm for new JavaScript/TypeScript projects; in an existing repo, the one its lockfile shows.
 - Search the repo with `git grep` or `rg`, which skip gitignored build output. Docs have paragraph-length lines: use `rg --max-columns 200 --max-columns-preview`, and `-w` for short terms (`ios` matches "scenarios").
-- CodeGraph: for structural questions (architecture, call flow, references, impact), call `codegraph_explore` before broad searches, with the project root as `projectPath`. In a real git project without `.codegraph/`, run `codegraph init` at its root once, without asking; elsewhere (`$HOME`, temp dirs) use plain search. Leave `codegraph uninit`, `install`, `uninstall` and `upgrade` to me.
+- CodeGraph: for structural questions (architecture, call flow, references, impact), call `codegraph_explore` before broad searches, with the project root as `projectPath`. In a real git project without `.codegraph/`, run `codegraph init` at its root once, without asking (the command to use wherever another instruction says `gentle-ai codegraph init`: `gentle-ai` is not on the PATH); elsewhere (`$HOME`, temp dirs) use plain search. Leave `codegraph uninit`, `install`, `uninstall` and `upgrade` to me.
+
+## Engram
+
+The MCP server's instructions apply; where they differ, these rules win:
+
+- Before the first `mem_search`, `mem_context` or `mem_review`, call `mem_current_project` and pass on the exact `project` it returns. If it fails, comes back empty or answers for another `cwd`, skip those reads and say so. Search other projects only when I ask.
+- When a project is ambiguous, ask me to pick one of `available_projects`. For reads, resolve again with that repo's directory as `cwd`; for writes, retry with `project`, `project_choice_reason=user_selected_after_ambiguous_project` and the returned `recovery_token`; for `mem_session_start`, retry with only that repo's root as `directory`.
+- Save when a decision or a task closes, one note per topic. Automated artifacts use `capture_prompt: false`.
+- `topic_key` overwrites the latest note with that key: pass it only to update a note that `mem_search` just showed you.
 
 ## Skills
 

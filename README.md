@@ -364,7 +364,7 @@ ln -s ~/dotfiles/ai/opencode/AGENTS.md ~/.config/opencode/AGENTS.md
 > [!WARNING]
 > This repo is public. Never write a key in `opencode.jsonc`: save it in `~/.config/opencode/secrets/` and reference it as `{file:~/.config/opencode/secrets/<name>}`.
 
-The shared rules live only in `ai/rules/common.md`: Claude Code imports it from `ai/claude/CLAUDE.md`, and OpenCode loads it through `instructions` in `opencode.jsonc`. What differs between the two (subagents, Engram) stays in `CLAUDE.md` and in the `pedro:rules` block of `AGENTS.md`.
+The shared rules live only in `ai/rules/common.md`: Claude Code imports it from `ai/claude/CLAUDE.md`, and OpenCode loads it through `instructions` in `opencode.jsonc`. What differs between the two (subagents, the Engram hook) stays in `CLAUDE.md` and in the `pedro:rules` block of `AGENTS.md`. `gentle-ai sync` writes the `gentle-ai:codegraph-guidance` block in both files.
 
 ### Switch the OpenCode models
 
