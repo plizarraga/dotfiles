@@ -25,9 +25,13 @@ Then ask whether something new started. A yes goes through `para-proyecto`.
 
 Ask one question: which area needs attention this week? Turn the answer into a project only if it has a result and a date.
 
+## Monthly steps
+
+Steps 4 and 5 fall on the last Sunday of the month, like the event in Pedro's calendar. Each has a date line in `1-proyectos/README.md`. Take the latest last Sunday up to today: the step is due when its line is missing, says «pendiente», or is more than 7 days older than that Sunday. So a missed month comes up in the next weekly review, and the first weeks of a month stay free.
+
 ## 4. All the projects together, once a month
 
-Do it when the line «Último análisis de todos los proyectos» in `1-proyectos/README.md` says «pendiente» or is 28 days old or more. Read every active project and its area as `~/Drive/AGENTS.md` § Antes de trabajar en un proyecto says. Then give Pedro one table with each project in one of three groups, the evidence, and your recommendation:
+Do it when «Último análisis de todos los proyectos» is due. Read every active project and its area as `~/Drive/AGENTS.md` § Antes de trabajar en un proyecto says. Then give Pedro one table with each project in one of three groups, the evidence, and your recommendation:
 
 - **Va bien:** the next steps moved since the last analysis and the date is realistic.
 - **En riesgo:** name what threatens it: a near date, a person who has not answered, a goal nobody confirmed.
@@ -37,7 +41,7 @@ Close with whether all of them fit in his time at once, which ones compete or he
 
 ## 5. Photos, once a month
 
-Run `para-fotos` when the line «Última revisión de fotos» in `1-proyectos/README.md` is missing or 28 days old or more. If it says «copia al disco pendiente» and the external disk is connected, run only its copy. Without the disk, sort anyway: the copy stays pending.
+Run `para-fotos` when «Última revisión de fotos» is due. If it is not due but its line says «copia al disco pendiente» and the external disk is connected, run only its copy. Without the disk, sort anyway: the copy stays pending.
 
 ## 6. Indexes
 
