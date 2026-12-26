@@ -1,15 +1,15 @@
 ---
 name: para-revision
-description: "Weekly PARA review of `~/Drive` with Pedro: empty Downloads and the Desktop, update the active projects, archive what ended, and once a month analyze all the projects together and sort the new photos. Triggers: \"revisión semanal\", \"revisa mis proyectos\", \"analiza todos mis proyectos\", \"ordena mis descargas\". For one file use para-guardar; for one project use para-proyecto; for photos alone use para-fotos."
+description: "Weekly PARA review of `~/Drive` with Pedro: empty Downloads, the Desktop and `0-inbox`, update the active projects, archive what ended, and once a month analyze all the projects together and sort the new photos. Triggers: \"revisión semanal\", \"revisa mis proyectos\", \"analiza todos mis proyectos\", \"ordena mis descargas\". For one file use para-guardar; for one project use para-proyecto; for photos alone use para-fotos."
 ---
 
 # PARA weekly review
 
 A short conversation, about 15 minutes for Pedro. If he asks only for the analysis of all his projects, do step 4 alone. Read `~/Drive/AGENTS.md` first: its rules decide every name, place and approval. Talk in Spanish, one question at a time.
 
-## 1. Downloads and Desktop
+## 1. The three entrances
 
-List `~/Downloads` and `~/Desktop`. Open what the name does not explain. Propose one table, «archivo → carpeta y nombre nuevo, o Papelera», and wait for approval. Done when each file has been moved, trashed or left there because Pedro said so.
+List `~/Downloads`, `~/Desktop` and `~/Drive/0-inbox`. Open what the name does not explain; a shortcut to someone else's Drive file is read with the Google Drive connector. Propose one table, «archivo → carpeta y nombre nuevo, o Papelera», and wait for approval. Done when each file has been moved, trashed or left there because Pedro said so.
 
 ## 2. Projects
 
