@@ -73,6 +73,7 @@ Este repositorio guarda mis **skills personalizados**, mi **configuración de Cl
 │   ├── audit_skill_edits.py    # Revisión de ediciones locales que usa audit-skills.sh
 │   ├── backup-workspace.sh     # Respalda ~/Documents/workspace en el disco externo
 │   ├── backup-workspace-test.sh # Pruebas de backup-workspace.sh
+│   ├── install-backup-workspace.sh # Instala el respaldo automático
 │   ├── check.sh                # Revisa todo el repo
 │   ├── check_repo.py           # Revisiones de archivos que usa check.sh
 │   ├── claude-usage.sh         # Mide el arranque de Claude Code y su uso de 30 días
@@ -426,9 +427,10 @@ En una computadora nueva, configúralo con el disco conectado. El segundo comand
 brew install restic
 security add-generic-password -a "$USER" -s restic-workspace -w
 bash ~/dotfiles/scripts/backup-workspace.sh --init
-cp ~/dotfiles/macos/launchd/com.plizarraga.backup-workspace.plist ~/Library/LaunchAgents/
-launchctl bootstrap gui/$UID ~/Library/LaunchAgents/com.plizarraga.backup-workspace.plist
+bash ~/dotfiles/scripts/install-backup-workspace.sh
 ```
+
+El último comando crea `~/Applications/Respaldo Workspace.app`, que corre el respaldo con su propio permiso para Documentos y el disco. Si macOS los pide, acepta los dos.
 
 **Si pierdes la contraseña, pierdes el respaldo:** guarda una copia en el gestor de contraseñas. El registro queda en `~/Library/Logs/backup-workspace.log`, y `~/.local/state/backup-workspace/last-ok` tiene la fecha del último respaldo correcto. Para respaldar en el momento, corre el script sin argumentos.
 
