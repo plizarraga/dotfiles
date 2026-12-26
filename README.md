@@ -66,11 +66,13 @@ This repository holds my **custom skills**, my **Claude Code and OpenCode config
 │       ├── todo-es-un-anuncio/
 │       ├── typescript-documentation/
 │       └── unit-testing-expert/
-├── macos/launchd/              # launchd job that runs clean-dev-temp.sh every hour
+├── macos/launchd/              # launchd jobs for backup-workspace.sh and clean-dev-temp.sh
 ├── scripts/
 │   ├── audit-skills.sh         # Detects duplicates and local edits in installed skills
 │   ├── audit-skills-test.sh    # Tests for audit-skills.sh
 │   ├── audit_skill_edits.py    # Local edits check used by audit-skills.sh
+│   ├── backup-workspace.sh     # Backs up ~/Documents/workspace to the external disk
+│   ├── backup-workspace-test.sh # Tests for backup-workspace.sh
 │   ├── check.sh                # Checks the whole repo
 │   ├── check_repo.py           # File checks used by check.sh
 │   ├── claude-usage.sh         # Measures Claude Code startup context and 30-day usage
@@ -412,6 +414,30 @@ Then move the Node compile cache out of the temp folder, in `~/.zshenv`. The scr
 
 ```bash
 export NODE_COMPILE_CACHE="$HOME/.cache/node-compile-cache"
+```
+
+### Back up the workspace
+
+Every time the external disk is plugged in, `backup-workspace.sh` saves `~/Documents/workspace` in an encrypted [restic](https://restic.net) repo on it, at most once every 20 hours. It keeps 7 daily, 5 weekly and 12 monthly snapshots. It leaves out what can be installed again (`node_modules`, `.venv`, `.next`...) and the secrets (`.env`, `.dev.vars`, `*.pem`, `*.key`, `secrets/`), which live in a password manager.
+
+Set it up on a new machine with the disk plugged in. The second command prompts for the password; for a disk that already has a backup, use its password and skip `--init`:
+
+```bash
+brew install restic
+security add-generic-password -a "$USER" -s restic-workspace -w
+bash ~/dotfiles/scripts/backup-workspace.sh --init
+cp ~/dotfiles/macos/launchd/com.plizarraga.backup-workspace.plist ~/Library/LaunchAgents/
+launchctl bootstrap gui/$UID ~/Library/LaunchAgents/com.plizarraga.backup-workspace.plist
+```
+
+**Losing the password loses the backup:** keep a copy in the password manager. The log is `~/Library/Logs/backup-workspace.log`, and `~/.local/state/backup-workspace/last-ok` has the date of the last success. To back up now, run the script without arguments.
+
+To restore a file, give its full path; it lands under `--target` with that same path:
+
+```bash
+export RESTIC_REPOSITORY="/Volumes/Peter SSD/respaldo-workspace"
+export RESTIC_PASSWORD_COMMAND="security find-generic-password -s restic-workspace -w"
+restic restore latest --target ~/Downloads/restore --include "$HOME/Documents/workspace/project/file"
 ```
 
 ### Check the repo

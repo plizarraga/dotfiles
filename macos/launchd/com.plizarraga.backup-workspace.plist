@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.plizarraga.backup-workspace</string>
+  <!-- Through sh, because launchd does not expand $HOME -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>exec /bin/bash "$HOME/dotfiles/scripts/backup-workspace.sh" --auto >>"$HOME/Library/Logs/backup-workspace.log" 2>&amp;1</string>
+  </array>
+  <!-- On every mount, and every 6 hours for a disk that stays plugged in -->
+  <key>StartOnMount</key>
+  <true/>
+  <key>StartInterval</key>
+  <integer>21600</integer>
+  <key>ProcessType</key>
+  <string>Background</string>
+</dict>
+</plist>

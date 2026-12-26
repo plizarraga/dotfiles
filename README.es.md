@@ -66,11 +66,13 @@ Este repositorio guarda mis **skills personalizados**, mi **configuración de Cl
 │       ├── todo-es-un-anuncio/
 │       ├── typescript-documentation/
 │       └── unit-testing-expert/
-├── macos/launchd/              # Tarea de launchd que corre clean-dev-temp.sh cada hora
+├── macos/launchd/              # Tareas de launchd para backup-workspace.sh y clean-dev-temp.sh
 ├── scripts/
 │   ├── audit-skills.sh         # Detecta duplicados y ediciones locales en los skills instalados
 │   ├── audit-skills-test.sh    # Pruebas de audit-skills.sh
 │   ├── audit_skill_edits.py    # Revisión de ediciones locales que usa audit-skills.sh
+│   ├── backup-workspace.sh     # Respalda ~/Documents/workspace en el disco externo
+│   ├── backup-workspace-test.sh # Pruebas de backup-workspace.sh
 │   ├── check.sh                # Revisa todo el repo
 │   ├── check_repo.py           # Revisiones de archivos que usa check.sh
 │   ├── claude-usage.sh         # Mide el arranque de Claude Code y su uso de 30 días
@@ -412,6 +414,30 @@ Después saca la caché de compilación de Node de la carpeta temporal, en `~/.z
 
 ```bash
 export NODE_COMPILE_CACHE="$HOME/.cache/node-compile-cache"
+```
+
+### Respaldar el workspace
+
+Cada vez que se conecta el disco externo, `backup-workspace.sh` guarda `~/Documents/workspace` en un repositorio cifrado de [restic](https://restic.net) en ese disco, como máximo una vez cada 20 horas. Conserva 7 copias diarias, 5 semanales y 12 mensuales. Deja fuera lo que se puede volver a instalar (`node_modules`, `.venv`, `.next`...) y los secretos (`.env`, `.dev.vars`, `*.pem`, `*.key`, `secrets/`), que viven en un gestor de contraseñas.
+
+En una computadora nueva, configúralo con el disco conectado. El segundo comando pide la contraseña; si el disco ya tiene un respaldo, usa la de ese respaldo y omite `--init`:
+
+```bash
+brew install restic
+security add-generic-password -a "$USER" -s restic-workspace -w
+bash ~/dotfiles/scripts/backup-workspace.sh --init
+cp ~/dotfiles/macos/launchd/com.plizarraga.backup-workspace.plist ~/Library/LaunchAgents/
+launchctl bootstrap gui/$UID ~/Library/LaunchAgents/com.plizarraga.backup-workspace.plist
+```
+
+**Si pierdes la contraseña, pierdes el respaldo:** guarda una copia en el gestor de contraseñas. El registro queda en `~/Library/Logs/backup-workspace.log`, y `~/.local/state/backup-workspace/last-ok` tiene la fecha del último respaldo correcto. Para respaldar en el momento, corre el script sin argumentos.
+
+Para restaurar un archivo, indica su ruta completa; queda dentro de `--target` con esa misma ruta:
+
+```bash
+export RESTIC_REPOSITORY="/Volumes/Peter SSD/respaldo-workspace"
+export RESTIC_PASSWORD_COMMAND="security find-generic-password -s restic-workspace -w"
+restic restore latest --target ~/Downloads/restore --include "$HOME/Documents/workspace/proyecto/archivo"
 ```
 
 ### Revisar el repo

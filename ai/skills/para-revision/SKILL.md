@@ -31,4 +31,4 @@ Check that every path named in `~/Drive/AGENTS.md` and in the `README.md` files 
 
 ## 5. Close
 
-Write the date in the line «Última revisión: aaaa-mm-dd» at the top of `1-proyectos/README.md`. Report the three things to do this week, in order, and what is still pending.
+Write the date in the line «Última revisión: aaaa-mm-dd» at the top of `1-proyectos/README.md`. Report the three things to do this week, in order, and what is still pending. If `~/.local/state/backup-workspace/last-ok` is missing or older than 7 days, tell Pedro to plug in the external disk.
