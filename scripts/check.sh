@@ -52,6 +52,7 @@ run "README skills" python3 scripts/check_repo.py skills "$tracked"
 run "shell syntax" shell_syntax
 run "statusline tests" bash ai/claude/statusline/statusline-test.sh
 run "audit-skills tests" bash scripts/audit-skills-test.sh
+run "backup-workspace tests" bash scripts/backup-workspace-test.sh
 run "clean-dev-temp tests" bash scripts/clean-dev-temp-test.sh
 run "offer-quote tests" python3 -m unittest discover -s ai/skills/offer-quote/scripts
 
