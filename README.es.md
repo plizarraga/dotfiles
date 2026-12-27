@@ -48,6 +48,7 @@ Este repositorio guarda mis **skills personalizados**, mi **configuración de Cl
 │       ├── astro-project-structure/
 │       ├── code-review/
 │       ├── competencia-mensual/
+│       ├── cuadrar-tarjeta/
 │       ├── cv-optimizer/
 │       ├── dependabot-setup/
 │       ├── hono-project-structure/
@@ -126,6 +127,7 @@ Los enlaces simbólicos permiten que todos los agentes usen una única copia:
 | [`astro-project-structure`](ai/skills/astro-project-structure/SKILL.md) | Ubicación de archivos en sitios Astro (landing pages, blogs, sitios de contenido): páginas, layouts, capas de componentes, content collections, `lib`, actions, assets y archivos de SEO. |
 | [`code-review`](ai/skills/code-review/SKILL.md) | Revisión de un diff en dos ejes, Standards y Spec, con subagentes en paralelo. Adaptada de [mattpocock/skills](https://github.com/mattpocock/skills). |
 | [`competencia-mensual`](ai/skills/competencia-mensual/SKILL.md) | Análisis mensual de la competencia de un cliente con la Biblioteca de anuncios de Meta y Apify: ganadores, anuncios nuevos y apagados, anunciantes nuevos e ideas para copiar como artista, en un reporte con fecha. |
+| [`cuadrar-tarjeta`](ai/skills/cuadrar-tarjeta/SKILL.md) | Compara el estado de cuenta de la tarjeta (PDF) cargo por cargo con Finance Tracker: lo renombra, comprueba que se leyó completo, lista las diferencias y cuadra la tarjeta al cerrar el mes. |
 | [`cv-optimizer`](ai/skills/cv-optimizer/SKILL.md) | Adapta un CV a una vacante para ATS: match de keywords y puntaje, brechas y reglas de redacción, usando solo lo que respalda el CV fuente. |
 | [`dependabot-setup`](ai/skills/dependabot-setup/SKILL.md) | Instala, audita y repara Dependabot en un repo: `dependabot.yml`, agrupación, cooldown, conflictos de lockfile y orden de merge de PRs. |
 | [`hono-project-structure`](ai/skills/hono-project-structure/SKILL.md) | Ubicación de archivos en apps Hono para Workers, Node.js, Bun y Deno. |
