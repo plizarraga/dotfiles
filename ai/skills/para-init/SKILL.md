@@ -44,7 +44,7 @@ The old provider stays untouched until Pedro has checked the new one.
 
 1. Create `0-inbox`, `1-proyectos`, `2-areas`, `3-recursos` and `4-archivo`.
 2. Write `AGENTS.md` from the template and fill every `{{…}}` with Pedro.
-3. Ask for his active projects and write `1-proyectos/README.md`. Create an area only when there is something to put in it, with its `README.md`.
+3. Put the link to his Notion projects board in `AGENTS.md`, and write `1-proyectos/README.md` with the review dates and the details that stay off the board. If there is no board, agree with Pedro on where the list will live before writing it. Create an area only when there is something to put in it, with its `README.md`.
 4. Existing loose files are sorted with `para-guardar`, in batches he approves.
 
 ## 3. Workspace
