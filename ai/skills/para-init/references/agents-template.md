@@ -3,7 +3,7 @@
 Documentos personales ordenados con PARA. Esta carpeta (`~/Drive`) y {{carpeta en la nube}} son la misma: lo que cambias aquí cambia en la web y en sus otros dispositivos.
 
 - `0-inbox/`: la entrada para lo que llega por el celular, el iPad o Drive y Pedro quiere conservar. Es de paso y no lleva subcarpetas.
-- `1-proyectos/<proyecto>/`: asuntos con un final definido. Al terminar, pasan a `4-archivo`. La lista de los activos, con meta, fecha límite y siguiente paso, está en `1-proyectos/README.md`.
+- `1-proyectos/<proyecto>/`: asuntos con un final definido. Al terminar, pasan a `4-archivo`. La lista de los activos, con meta, fecha límite, tareas y siguiente paso, es el tablero {{enlace al tablero de Notion}}; `1-proyectos/README.md` guarda los montos, contactos y detalles, que nunca van en el tablero.
 - `2-areas/<area>/`: responsabilidades que no terminan. Cada una tiene un `README.md` con su documento vigente.
 - `3-recursos/<tema>/`: material de consulta. Su índice es `3-recursos/README.md`.
 - `4-archivo/`: lo terminado. Solo lectura, salvo que Pedro pida retomarlo. Su índice es `4-archivo/README.md`.
@@ -14,7 +14,8 @@ Los proyectos de código viven en `~/Documents/workspace`, con su propio `AGENTS
 
 | Si buscas | Abre |
 |---|---|
-| Qué está activo y qué sigue | `1-proyectos/README.md` |
+| Qué está activo y qué sigue | {{enlace al tablero de Notion}} |
+| Montos, contactos y detalles de un proyecto | `1-proyectos/README.md` |
 | {{tema}} | `2-areas/{{area}}/README.md` |
 
 ## Cómo clasificar
@@ -28,7 +29,7 @@ La primera respuesta afirmativa decide:
 
 - En caso de duda entre dos, va en la más accionable: proyecto, área, recurso, archivo.
 - Lo que no termina (un negocio, una marca, un software que mejora siempre) es un área. Dentro de ella, cada resultado concreto con fecha es un proyecto.
-- Cada proyecto pertenece a un área, anotada en la columna «Área» de `1-proyectos/README.md`. El área guarda el contexto que dura más que el proyecto.
+- Cada proyecto pertenece a un área, anotada en «Área» de su tarjeta. El área guarda el contexto que dura más que el proyecto.
 - Un documento personal vigente vive en su área, aunque se haya usado en un trámite; el proyecto solo lo enlaza.
 - Crea una carpeta cuando haya algo que guardar en ella.
 
@@ -36,7 +37,7 @@ La primera respuesta afirmativa decide:
 
 Lee las dos cosas: el proyecto da el detalle y el área da el contexto.
 
-1. Su fila y su sección en `1-proyectos/README.md`, y la carpeta de «Dónde está».
+1. Su tarjeta y sus tareas en el tablero, su sección en `1-proyectos/README.md` si la tiene, y la carpeta de «Archivos».
 2. El `README.md` o `AGENTS.md` de su área.
 
 Si Pedro pide comparar o combinar proyectos, áreas o recursos, lee así cada uno antes de responder.

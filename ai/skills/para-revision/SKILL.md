@@ -13,7 +13,7 @@ List `~/Downloads`, `~/Desktop` and `~/Drive/0-inbox`. Open what the name does n
 
 ## 2. Projects
 
-Read `~/Drive/1-proyectos/README.md`. Before asking, look for progress on your own: `git log --since` in the project's repo, new files in its folder. Then go one project at a time, the nearest deadline first: say what you found and ask what is missing. Each project ends in one of these states:
+Read the active projects and their tasks on the Notion board linked in `~/Drive/AGENTS.md`, and their details in `~/Drive/1-proyectos/README.md`. The next step is the unchecked task with the lowest «Orden». Before asking, look for progress on your own: `git log --since` in the project's repo, new files in its folder. Then go one project at a time, the nearest deadline first: say what you found and ask what is missing. Each project ends in one of these states:
 
 - **Sigue:** its next step is one concrete action Pedro can do this week.
 - **Terminó o se canceló:** close it with `para-proyecto`.
@@ -45,7 +45,7 @@ Run `para-fotos` when «Última revisión de fotos» is due. If it is not due bu
 
 ## 6. Indexes
 
-Check that every path named in `~/Drive/AGENTS.md` and in the `README.md` files of the four folders exists, and that each folder inside `3-recursos` and `4-archivo` is in its index. Check that every active project names its area. Fix the text; moving files needs approval.
+Check that every path named in `~/Drive/AGENTS.md` and in the `README.md` files of the four folders exists, and that each folder inside `3-recursos` and `4-archivo` is in its index. Check that every active project on the board names its area and has an unchecked task. Fix the text; moving files needs approval.
 
 ## 7. Close
 
