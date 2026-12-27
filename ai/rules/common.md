@@ -20,7 +20,8 @@ Standing approval: when I ask for a change, take it to the end without asking at
 
 - Package manager: pnpm for new JavaScript/TypeScript projects; in an existing repo, the one its lockfile shows.
 - Search the repo with `git grep` or `rg`, which skip gitignored build output. Docs have paragraph-length lines: use `rg --max-columns 200 --max-columns-preview`, and `-w` for short terms (`ios` matches "scenarios").
-- CodeGraph: for structural questions (architecture, call flow, references, impact), call `codegraph_explore` before broad searches, with the project root as `projectPath`. In a real git project without `.codegraph/`, run `codegraph init` at its root once, without asking (the command to use wherever another instruction says `gentle-ai codegraph init`: `gentle-ai` is not on the PATH); elsewhere (`$HOME`, temp dirs) use plain search. Leave `codegraph uninit`, `install`, `uninstall` and `upgrade` to me.
+- CodeGraph: for structural questions (architecture, call flow, references, impact), call `codegraph_explore` before broad searches, with the project root as `projectPath`. In a real git project without `.codegraph/`, run `codegraph init` at its root once, without asking (the command to use wherever another instruction says `gentle-ai codegraph init`: `gentle-ai` is not on the PATH); elsewhere (`$HOME`, temp dirs) use plain search. The CLI reads the index as it is: run `codegraph sync -q <root>` before querying it. Leave `codegraph uninit`, `install`, `uninstall` and `upgrade` to me.
+- Worktrees: create them under `$HOME`, at `<repo-parent>/<repo-name>-worktrees/<name>` unless the repo documents another place. Each one gets its own `.codegraph/` index, built there with `codegraph init`.
 
 ## Engram
 

@@ -22,7 +22,7 @@ Ask one question at a time and wait for the answer.
 5. **Projects.** Ask which projects exist or are planned (web, agent, app…). For each: a row in the «Proyectos» table (ruta, propósito, repo, producción; unknown cells PENDIENTE) and its two lines in `.gitignore` (`/<proyecto>/` and `/<proyecto>-*/`). No projects yet → leave the table header alone.
 6. **Shared data.** Only when a fact (price, hours, address) is or will be in 2 or more projects: copy `plantilla-cliente/opcional/negocio.yaml` and `sync.yaml` into the repo, fill what Pedro knows, put each unknown in `pendientes:`, set the `destinos`, and point «Cambiar un dato» in `AGENTS.md` to `negocio.yaml` as the example repo does. Run `node src/cli.ts validar <repo>` from `herramientas/cliente-sync`. Done when it passes, or its only errors are formatted fields Pedro does not know yet (each listed in `pendientes:`). One project or none → skip this step.
 7. **Artifacts folder.** Ask Pedro to create the client's folder at https://claude.ai/artifacts (named like the client) and paste its link. Write it in `artefactos.md`. Without a link, it stays PENDIENTE.
-8. **Commit.** `git add -A` and commit `feat: repo del cliente`. Ask whether it goes to GitHub as a private repo; create it (`gh repo create plizarraga/<slug> --private --source . --push`) only with Pedro's yes.
+8. **Commit.** `git add -A` and commit `feat: repo del cliente`, with the body `Plantilla: plantilla-cliente@<hash>` (`git -C ~/Documents/Workspace/herramientas/plantilla-cliente rev-parse --short HEAD`): it tells later which template changes the client lacks. Ask whether it goes to GitHub as a private repo; create it (`gh repo create plizarraga/<slug> --private --source . --push`) only with Pedro's yes.
 
 ## Report
 
