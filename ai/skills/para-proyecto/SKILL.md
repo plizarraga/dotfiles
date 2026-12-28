@@ -24,7 +24,7 @@ Never invent a goal or a date: propose, and write it down only after he says yes
 
 ## Open
 
-Create the card with the «Nuevo proyecto» template: project, status, area, goal, deadline and «Archivos» (where it is). Then propose 3 to 7 tasks, each one action with its verb, an owner and its «Orden»; once Pedro approves them, create them with the «Nueva tarea» template. Create a folder in `1-proyectos/` only if there are documents to keep; code goes in the workspace. The area is the folder with the context that outlives the project: one in `2-areas/`, or one of «Áreas que viven en Workspace». If none fits, ask Pedro before creating one. Done when the card's fields are filled or listed as «por confirmar» in its «Contexto», and an active project has its tasks.
+Create the card with the «Nuevo proyecto» template: project, status, area, goal, deadline and «Archivos» (where it is). Fill its «Prompt para retomar»: the message Pedro pastes to pick the project up again. It names the project, the files to read and what to help with, and asks for the next unchecked task instead of naming one, so it stays valid. Then propose 3 to 7 tasks, each one action with its verb, an owner and its «Orden»; once Pedro approves them, create them with the «Nueva tarea» template. Create a folder in `1-proyectos/` only if there are documents to keep; code goes in the workspace. The area is the folder with the context that outlives the project: one in `2-areas/`, or one of «Áreas que viven en Workspace». If none fits, ask Pedro before creating one. Done when the card's fields are filled or listed as «por confirmar» in its «Contexto», and an active project has its tasks.
 
 ### Software projects
 
@@ -32,7 +32,7 @@ Software that keeps improving is an area. A big release with a date gets a card 
 
 ## Change or pause
 
-Edit the card or its tasks. Whoever finishes a task writes the result in the card's «Resultados» and proposes the next one. A paused project moves to «Por empezar», with the reason and what would bring it back in «Contexto».
+Edit the card or its tasks. If its name, files or conditions change, update «Prompt para retomar» too. Whoever finishes a task writes the result in the card's «Resultados» and proposes the next one. A paused project moves to «Por empezar», with the reason and what would bring it back in «Contexto».
 
 ## Close
 
