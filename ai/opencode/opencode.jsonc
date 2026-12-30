@@ -57,7 +57,9 @@
       },
       "higgsfield": {
         "type": "remote",
-        "url": "https://mcp.higgsfield.ai/mcp"
+        "url": "https://mcp.higgsfield.ai/mcp",
+        // Keep: a fixed redirect makes OpenCode register through DCR. Without it, it used CIMD and the login never finished (2026-12-26).
+        "oauth": { "redirect_uri": "http://127.0.0.1:52817/callback" }
       }
     }
   },
