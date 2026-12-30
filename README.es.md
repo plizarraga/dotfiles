@@ -39,6 +39,7 @@ Este repositorio guarda mis **skills personalizados**, mi **configuración de Cl
 │   ├── claude/agents/          # Subagentes de Claude Code (enlazados desde ~/.claude/agents/)
 │   ├── claude/hooks/           # Hooks de Claude Code (enlazados desde ~/.claude/hooks/)
 │   ├── claude/statusline/      # Barra de estado de Claude Code y sus pruebas (enlazada desde ~/.claude/statusline-command.sh)
+│   ├── gentle-shell/AGENTS.md  # Reglas globales de Gentle Shell (enlazado desde ~/.gentle-shell/agent/AGENTS.md)
 │   ├── opencode/agents/        # Subagentes de OpenCode (enlazados desde ~/.config/opencode/agents/)
 │   ├── opencode/AGENTS.md      # Reglas globales de OpenCode (enlazado desde ~/.config/opencode/AGENTS.md)
 │   ├── opencode/opencode.jsonc # Configuración de OpenCode, sin claves (enlazado desde ~/.config/opencode/opencode.jsonc)
@@ -367,6 +368,12 @@ ln -s ~/dotfiles/ai/opencode/AGENTS.md ~/.config/opencode/AGENTS.md
 > Este repo es público. Nunca escribas una clave en `opencode.jsonc`: guárdala en `~/.config/opencode/secrets/` y referénciala como `{file:~/.config/opencode/secrets/<nombre>}`.
 
 Las reglas compartidas viven solo en `ai/rules/common.md`: Claude Code las importa desde `ai/claude/CLAUDE.md` y OpenCode las carga con `instructions` en `opencode.jsonc`. Lo que cambia entre los dos (subagentes, el hook de Engram) se queda en `CLAUDE.md` y en el bloque `pedro:rules` de `AGENTS.md`. `gentle-ai sync` escribe el bloque `gentle-ai:codegraph-guidance` en los dos archivos.
+
+Gentle Shell no carga `common.md`, porque sus reglas de entrega y de Engram pueden chocar con las propias. Lee `ai/gentle-shell/AGENTS.md`, que repite solo la regla de los scripts de Bash: cámbiala en los dos archivos.
+
+```bash
+ln -s ~/dotfiles/ai/gentle-shell/AGENTS.md ~/.gentle-shell/agent/AGENTS.md
+```
 
 ### Cambiar los modelos de OpenCode
 
