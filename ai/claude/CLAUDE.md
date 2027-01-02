@@ -7,7 +7,7 @@
 
 ## Examples
 
-- Never use the name «Ana» in an example, in any project: copy, mock data, screenshots, tests, docs or chat. Pick another name.
+- Never use the names «Ana» or «Laura» in an example, in any project: copy, mock data, screenshots, tests, docs or chat. Pick another one.
 
 ## Engram
 
